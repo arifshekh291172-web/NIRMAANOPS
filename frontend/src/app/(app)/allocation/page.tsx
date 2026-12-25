@@ -302,7 +302,7 @@ export default function AllocationPage() {
                       onClick={() => !c.blocked && toggleWorker(c.worker_id)}
                       className={`rounded-lg border p-3.5 transition-colors ${
                         c.blocked
-                          ? "cursor-not-allowed border-border-subtle bg-bg-elevated/60 opacity-60"
+                          ? "cursor-not-allowed border-border-subtle bg-slate-200/80/60 opacity-60"
                           : checked
                           ? "cursor-pointer border-accent bg-orange-50/70"
                           : "cursor-pointer border-border-subtle bg-white hover:border-border-strong"
@@ -343,7 +343,7 @@ export default function AllocationPage() {
                               <span className="capitalize truncate">{k.replace("_", " ")}</span>
                               <span className="font-mono text-text-primary">{v}%</span>
                             </div>
-                            <div className="mt-0.5 h-1 rounded-full bg-bg-elevated overflow-hidden">
+                            <div className="mt-0.5 h-1 rounded-full bg-slate-200/80 overflow-hidden">
                               <div className="h-full bg-emerald-500/80" style={{ width: `${v}%` }} />
                             </div>
                           </div>
