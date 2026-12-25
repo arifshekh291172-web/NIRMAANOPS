@@ -12,6 +12,7 @@ import {
   CalendarCheck,
   CheckSquare,
   Cpu,
+  ExternalLink,
   FlaskConical,
   HardHat,
   IndianRupee,
@@ -23,7 +24,6 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { ExternalLink, X } from "lucide-react";
 import { API_BASE } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
