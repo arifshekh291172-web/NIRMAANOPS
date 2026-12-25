@@ -1,0 +1,438 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  Building2,
+  CalendarCheck,
+  CheckSquare,
+  IndianRupee,
+  MapPin,
+  PackageX,
+  RefreshCw,
+  TrendingUp,
+  Users,
+} from "lucide-react";
+import { apiFetch } from "@/lib/api";
+import { useFilters } from "@/lib/filters";
+import { formatDateTime, formatINR } from "@/lib/utils";
+import {
+  Badge,
+  Button,
+  Card,
+  CardHeader,
+  Input,
+  PageHeader,
+  Skeleton,
+  StatCard,
+} from "@/components/ui/primitives";
+
+const RISK_COLORS: Record<string, string> = {
+  LOW: "#10B981",
+  MEDIUM: "#F59E0B",
+  HIGH: "#F97316",
+  CRITICAL: "#EF4444",
+};
+
+const tooltipStyle = {
+  backgroundColor: "#17171C",
+  border: "1px solid #32323D",
+  borderRadius: "6px",
+  fontSize: "11px",
+  color: "#F4F4F5",
+};
+
+export default function DashboardPage() {
+  const { projectId } = useFilters();
+  const [data, setData] = useState<any | null>(null);
+  const [sites, setSites] = useState<any[]>([]);
+  const [siteFilter, setSiteFilter] = useState("");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    const params = new URLSearchParams();
+    if (projectId) params.set("project_id", projectId);
+    if (siteFilter) params.set("site_id", siteFilter);
+    if (dateFrom) params.set("date_from", dateFrom);
+    if (dateTo) params.set("date_to", dateTo);
+    try {
+      const [ov, st] = await Promise.all([
+        apiFetch(`/dashboard/overview?${params.toString()}`),
+        apiFetch<any[]>(`/sites${projectId ? `?project_id=${projectId}` : ""}`),
+      ]);
+      setData(ov);
+      setSites(st);
+    } catch (e: any) {
+      setError(e.message || "Failed to load dashboard metrics");
+    } finally {
+      setLoading(false);
+    }
+  }, [projectId, siteFilter, dateFrom, dateTo]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  if (loading && !data) {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-12 w-72" />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="h-24" />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <Skeleton className="h-72" />
+          <Skeleton className="h-72" />
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <Card className="p-6 text-center">
+        <p className="text-sm text-red-400">{error}</p>
+        <Button className="mt-3" onClick={load}>
+          Retry
+        </Button>
+      </Card>
+    );
+  }
+
+  const k = data.kpis;
+
+  return (
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+      <PageHeader
+        title="Executive Command Center"
+        subtitle="Real-time database telemetry across projects, sites, workforce, materials, budgets, and governance."
+        badge={<Badge tone="ACTIVE">Live DB</Badge>}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={siteFilter}
+              onChange={(e) => setSiteFilter(e.target.value)}
+              className="h-8 rounded-md border border-border-subtle bg-bg-surface px-2 text-xs text-text-primary focus:border-accent focus:outline-none"
+            >
+              <option value="">All Sites</option>
+              {sites.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.code} · {s.name}
+                </option>
+              ))}
+            </select>
+            <Input
+              type="date"
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+              className="h-8 w-36 bg-bg-surface"
+            />
+            <Input
+              type="date"
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+              className="h-8 w-36 bg-bg-surface"
+            />
+            <Button variant="secondary" size="sm" onClick={load}>
+              <RefreshCw className="h-3.5 w-3.5" /> Refresh
+            </Button>
+          </div>
+        }
+      />
+
+      {/* Primary KPI Grid */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-6">
+        <StatCard
+          label="Active Projects"
+          value={k.active_projects}
+          meta={`${k.total_projects} total · ${k.total_sites} sites`}
+          icon={Building2}
+          accent="orange"
+        />
+        <StatCard
+          label="Total Workforce"
+          value={k.total_workforce}
+          meta={`${k.assigned_workers} assigned · ${k.available_workers} free`}
+          icon={Users}
+          accent="sky"
+        />
+        <StatCard
+          label="Attendance"
+          value={`${k.attendance_pct}%`}
+          meta={`${k.attendance_present}/${k.attendance_total_marked} (${k.attendance_reference_date})`}
+          icon={CalendarCheck}
+          accent="emerald"
+        />
+        <StatCard
+          label="Avg Completion"
+          value={`${k.overall_completion_pct}%`}
+          meta={`${k.delayed_projects} delayed / high risk`}
+          icon={TrendingUp}
+          accent={k.delayed_projects > 0 ? "amber" : "emerald"}
+        />
+        <StatCard
+          label="Material Alerts"
+          value={k.material_shortage_alerts}
+          meta="Below min safety stock"
+          icon={PackageX}
+          accent={k.material_shortage_alerts > 0 ? "red" : "emerald"}
+        />
+        <StatCard
+          label="Pending Approvals"
+          value={k.pending_approvals}
+          meta="Awaiting governance sign-off"
+          icon={CheckSquare}
+          accent={k.pending_approvals > 0 ? "amber" : "emerald"}
+        />
+      </div>
+
+      {/* Financial Strip (RBAC-aware) */}
+      {data.finance_visible && (
+        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-4">
+          <StatCard
+            label="Approved Budgets"
+            value={formatINR(k.total_budget, true)}
+            meta="Decimal-verified baseline"
+            icon={IndianRupee}
+          />
+          <StatCard
+            label="Actual Expenses"
+            value={formatINR(k.total_expenses, true)}
+            meta="Approved & paid only"
+            icon={IndianRupee}
+            accent="amber"
+          />
+          <StatCard
+            label="Remaining Budget"
+            value={formatINR(k.remaining_budget, true)}
+            meta={`${k.budget_utilization_pct}% utilized`}
+            icon={IndianRupee}
+            accent={k.budget_utilization_pct > 85 ? "red" : "emerald"}
+          />
+          <div className="flex flex-col justify-between rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
+              Quick Actions
+            </span>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <Link
+                href="/allocation"
+                className="rounded border border-accent/30 bg-accent/12 px-2 py-1 text-[11px] font-medium text-accent hover:bg-accent/20"
+              >
+                Allocate Crew
+              </Link>
+              <Link
+                href="/simulations"
+                className="rounded border border-border-strong bg-bg-elevated px-2 py-1 text-[11px] font-medium text-text-primary hover:bg-bg-hover"
+              >
+                Inject Event / Sim
+              </Link>
+              <Link
+                href="/approvals"
+                className="rounded border border-border-strong bg-bg-elevated px-2 py-1 text-[11px] font-medium text-text-primary hover:bg-bg-hover"
+              >
+                Approvals ({k.pending_approvals})
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Charts Row 1 */}
+      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <Card className="lg:col-span-7">
+          <CardHeader
+            title="Project Completion vs Budget Utilization"
+            subtitle="Weighted task completion % compared against actual expense burn %"
+            action={
+              <Link href="/projects" className="flex items-center gap-1 text-[11px] text-accent hover:underline">
+                View Projects <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            }
+          />
+          <div className="h-72 p-4">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data.project_comparison}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
+                <XAxis dataKey="code" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis unit="%" tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={tooltipStyle} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Bar dataKey="completion_pct" name="Weighted Progress %" fill="#10B981" radius={[3, 3, 0, 0]} />
+                {data.finance_visible && (
+                  <Bar dataKey="budget_utilization_pct" name="Budget Used %" fill="#F97316" radius={[3, 3, 0, 0]} />
+                )}
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+
+        <Card className="lg:col-span-5">
+          <CardHeader title="Project Risk Distribution" subtitle="5-factor ML/heuristic delay risk bands" />
+          <div className="h-72 p-4 flex flex-col">
+            <ResponsiveContainer width="100%" height="80%">
+              <PieChart>
+                <Pie
+                  data={data.risk_distribution}
+                  dataKey="count"
+                  nameKey="level"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={52}
+                  outerRadius={80}
+                  paddingAngle={3}
+                >
+                  {data.risk_distribution.map((entry: any) => (
+                    <Cell key={entry.level} fill={RISK_COLORS[entry.level] || "#71717A"} />
+                  ))}
+                </Pie>
+                <Tooltip contentStyle={tooltipStyle} />
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="flex flex-wrap justify-center gap-3 text-[11px]">
+              {data.risk_distribution.map((r: any) => (
+                <div key={r.level} className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: RISK_COLORS[r.level] }} />
+                  <span className="text-text-secondary">
+                    {r.level}: <strong className="font-mono text-text-primary">{r.count}</strong>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      {/* Charts Row 2 */}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        {data.finance_visible && (
+          <Card className="lg:col-span-6">
+            <CardHeader title="Monthly Actual Spending Trends" subtitle="Approved & paid expenses grouped by cost bucket" />
+            <div className="h-64 p-4">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={data.monthly_spend_trends}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
+                  <XAxis dataKey="month" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <YAxis tickFormatter={(v) => `${(v / 1e7).toFixed(1)}Cr`} tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <Tooltip contentStyle={tooltipStyle} formatter={(v: any) => formatINR(Number(v), true)} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="actual" name="Total Actual" stroke="#F97316" strokeWidth={2} dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="material" name="Material" stroke="#38BDF8" strokeWidth={1.5} dot={false} />
+                  <Line type="monotone" dataKey="labor" name="Labor" stroke="#10B981" strokeWidth={1.5} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+        )}
+
+        <Card className={data.finance_visible ? "lg:col-span-6" : "lg:col-span-12"}>
+          <CardHeader title="Site Workforce Performance" subtitle="Active assigned headcount vs target staffing" />
+          <div className="h-64 p-4">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data.site_performance}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
+                <XAxis dataKey="site_code" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={tooltipStyle} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Bar dataKey="assigned" name="Assigned" fill="#F97316" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="target" name="Target" fill="#32323D" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+      </div>
+
+      {/* Workforce Utilization + Alerts & Timeline */}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <Card className="lg:col-span-6">
+          <CardHeader title="Workforce Utilization by Skill" subtitle="Assigned vs immediately available vs leave/unavailable" />
+          <div className="h-64 p-4">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data.workforce_utilization} layout="vertical" margin={{ left: 28 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#22222A" horizontal={false} />
+                <XAxis type="number" tick={{ fill: "#71717A", fontSize: 10 }} axisLine={false} tickLine={false} />
+                <YAxis dataKey="skill" type="category" width={115} tick={{ fill: "#A1A1AA", fontSize: 10 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={tooltipStyle} />
+                <Bar dataKey="assigned" stackId="a" name="Assigned" fill="#38BDF8" />
+                <Bar dataKey="available" stackId="a" name="Available" fill="#10B981" />
+                <Bar dataKey="unavailable" stackId="a" name="Leave/Unavail" fill="#EF4444" radius={[0, 3, 3, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+
+        <Card className="lg:col-span-3">
+          <CardHeader
+            title="Material Shortage Alerts"
+            subtitle="Net available below minimum"
+            action={<AlertTriangle className="h-4 w-4 text-red-400" />}
+          />
+          <div className="divide-y divide-border-subtle max-h-64 overflow-y-auto">
+            {data.shortage_alerts.length === 0 ? (
+              <p className="p-4 text-xs text-text-muted">All inventories above safety stock.</p>
+            ) : (
+              data.shortage_alerts.map((s: any) => (
+                <div key={s.inventory_id} className="px-4 py-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-text-primary truncate">{s.material_name}</span>
+                    <Badge tone="CRITICAL">LOW</Badge>
+                  </div>
+                  <p className="mt-0.5 flex items-center gap-1 text-[11px] text-text-muted">
+                    <MapPin className="h-3 w-3" /> {s.site_name}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[11px] text-red-400">
+                    {s.net_available} {s.unit} net / {s.min_stock_level} min
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+        </Card>
+
+        <Card className="lg:col-span-3">
+          <CardHeader title="Operational Timeline" subtitle="Latest immutable audit entries" />
+          <div className="divide-y divide-border-subtle max-h-64 overflow-y-auto">
+            {data.activity_timeline.map((ev: any) => (
+              <div key={ev.id} className="px-4 py-2.5">
+                <div className="text-[11px] font-medium text-text-primary leading-snug">
+                  {ev.action.replaceAll("_", " ")}
+                </div>
+                <div className="mt-0.5 text-[10px] text-text-muted">
+                  {ev.actor_email} · <span className="font-mono">{ev.actor_role}</span>
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] text-text-muted">
+                  {formatDateTime(ev.created_at)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </div>
+    </motion.div>
+  );
+}
