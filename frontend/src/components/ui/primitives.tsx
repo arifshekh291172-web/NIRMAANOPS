@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { cn, statusTone } from "@/lib/utils";
 
 export function Card({
@@ -142,12 +144,14 @@ export function StatCard({
   meta,
   icon: Icon,
   accent,
+  href,
 }: {
   label: string;
   value: string | number;
   meta?: string;
   icon?: React.ComponentType<{ className?: string }>;
   accent?: "orange" | "emerald" | "red" | "amber" | "sky";
+  href?: string;
 }) {
   const accentColor = {
     orange: "text-accent",
@@ -157,18 +161,40 @@ export function StatCard({
     sky: "text-sky-400",
   }[accent || "orange"];
 
-  return (
-    <div className="rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5 transition-colors hover:border-border-strong">
+  const inner = (
+    <>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
           {label}
         </span>
-        {Icon && <Icon className={cn("h-3.5 w-3.5", accentColor)} />}
+        <div className="flex items-center gap-1">
+          {Icon && <Icon className={cn("h-3.5 w-3.5", accentColor)} />}
+          {href && (
+            <ArrowUpRight className="h-3 w-3 text-text-muted opacity-0 transition-opacity group-hover:opacity-100" />
+          )}
+        </div>
       </div>
       <div className="mt-2 font-mono text-2xl font-semibold tracking-tight text-text-primary tabular-nums">
         {value}
       </div>
       {meta && <p className="mt-1 text-[11px] text-text-secondary truncate">{meta}</p>}
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className="group block rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5 transition-colors hover:border-accent/45 hover:bg-bg-elevated/60"
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5 transition-colors hover:border-border-strong">
+      {inner}
     </div>
   );
 }

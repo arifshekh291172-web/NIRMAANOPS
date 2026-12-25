@@ -29,7 +29,7 @@ export default function IntelligencePage() {
   const [messages, setMessages] = useState<{ role: "user" | "assistant"; text: string; meta?: any }[]>([
     {
       role: "assistant",
-      text: "I am the NIRMAANOPS Operations Assistant. Every response is grounded in live database queries with your role's RBAC permissions enforced. Ask about delay risks, trade availability, budgets, shortages, transfers, or recovery strategies.",
+      text: "Ask about delayed projects, free crew by trade, low material stock, remaining budget, or recovery plans for a site shortage.",
     },
   ]);
   const [question, setQuestion] = useState("");
@@ -88,14 +88,14 @@ export default function IntelligencePage() {
   return (
     <div>
       <PageHeader
-        title="AI Operations Intelligence"
-        subtitle="Real data-driven forecasting (Ridge), 5-factor delay risk scoring, cost anomaly detection (IsolationForest), and RBAC-scoped decision assistant."
+        title="Operations Intelligence"
+        subtitle="Delay risk breakdown, 4-week trade demand forecast, expense outliers, and live operations Q&A."
         badge={
           <Badge tone={aiStatus?.gemini_active ? "ACTIVE" : "WARNING"}>
             <Brain className="h-3 w-3" />{" "}
             {aiStatus?.gemini_active
-              ? `Gemini Active · ${aiStatus.model}`
-              : "Gemini Ready · Set API Key"}
+              ? `Gemini · ${aiStatus.model}`
+              : "Live DB Mode (No API Key)"}
           </Badge>
         }
       />
@@ -104,8 +104,8 @@ export default function IntelligencePage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Card className="flex flex-col lg:col-span-6 h-[480px]">
           <CardHeader
-            title="AI Operations Assistant"
-            subtitle="Queries live SQL records · zero fabricated stats"
+            title="Operations Assistant"
+            subtitle="Answers strictly from your live project database"
             action={<Bot className="h-4 w-4 text-accent" />}
           />
           <div className="flex-1 overflow-y-auto p-4 space-y-3">

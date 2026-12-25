@@ -58,11 +58,11 @@ export default function ControlTowerPage() {
   return (
     <div>
       <PageHeader
-        title="Live Operations Control Tower"
-        subtitle="Real-time WebSocket stream monitoring site staffing, equipment alerts, approvals, and simulated incidents."
+        title="Control Tower"
+        subtitle="Live WebSocket feed of site coverage, equipment faults, approvals, and simulated disruptions."
         badge={
           <Badge tone={wsStatus === "connected" ? "ACTIVE" : "WARNING"}>
-            <Radio className="h-3 w-3" /> {wsStatus === "connected" ? "WS Live" : wsStatus}
+            <Radio className="h-3 w-3" /> {wsStatus === "connected" ? "Connected" : wsStatus}
           </Badge>
         }
         actions={
@@ -70,7 +70,7 @@ export default function ControlTowerPage() {
             href="/simulations"
             className="rounded-md border border-accent/40 bg-accent/15 px-3 py-1.5 text-xs font-medium text-accent hover:bg-accent/25"
           >
-            Trigger Demo Event →
+            Simulate Scenario →
           </Link>
         }
       />
@@ -92,7 +92,11 @@ export default function ControlTowerPage() {
                 {snap.sites.map((s: any) => {
                   const pct = Math.min(100, Math.round((s.active_workers / Math.max(s.target_workforce, 1)) * 100));
                   return (
-                    <div key={s.site_id} className="rounded-md border border-border-subtle bg-bg-canvas p-3">
+                    <Link
+                      key={s.site_id}
+                      href={`/workforce?site_id=${s.site_id}`}
+                      className="block rounded-md border border-border-subtle bg-bg-canvas p-3 transition-colors hover:border-accent/40"
+                    >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="text-xs font-semibold text-text-primary">{s.name}</div>
@@ -113,7 +117,7 @@ export default function ControlTowerPage() {
                         <span>Open slots: <strong className="text-accent">{s.open_requirements}</strong></span>
                         <span>Safety issues: <strong className={s.safety_issues_count ? "text-red-400" : "text-emerald-400"}>{s.safety_issues_count}</strong></span>
                       </div>
-                    </div>
+                    </Link>
                   );
                 })}
               </div>

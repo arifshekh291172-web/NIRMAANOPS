@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight, HardHat, Shield, Users } from "lucide-react";
+import { ArrowRight, ExternalLink, HardHat, Shield, Users } from "lucide-react";
 import { toast } from "sonner";
-import { apiFetch } from "@/lib/api";
+import { API_BASE, apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Button, Input } from "@/components/ui/primitives";
 
@@ -70,27 +70,26 @@ export default function LoginPage() {
               <div className="text-lg font-bold tracking-tight">
                 NIRMAAN<span className="text-accent">OPS</span>
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
-                PS-03 · Enterprise Construction Intelligence
+              <div className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                Construction Operations Suite
               </div>
             </div>
           </div>
 
           <h1 className="mt-14 max-w-lg text-4xl font-semibold tracking-tight text-text-primary leading-tight">
-            Connected operations intelligence for multi-site construction.
+            One workspace for crews, sites, stock, and project budgets.
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary">
-            Unifies workforce scheduling, smart allocation, inventory ledgers, financial controls,
-            delay-risk ML, isolated what-if simulations, and executive approval governance in a
-            single operational core.
+            Track daily attendance, prevent double-booked shifts, keep material stocks from running
+            dry, and review cost impacts before signing off on site transfers or purchase orders.
           </p>
 
           <div className="mt-10 grid max-w-lg grid-cols-2 gap-3">
             {[
-              { label: "Decision Loop", value: "SENSE → ACT → MONITOR" },
-              { label: "Initial Fleet", value: "100 Workers · 8 Sites" },
-              { label: "AI Stack", value: "Ridge · IsolationForest" },
-              { label: "Governance", value: "7-Role Backend RBAC" },
+              { label: "Active Dataset", value: "5 Projects · 8 Sites" },
+              { label: "Workforce Roster", value: "100 Workers · 12 Trades" },
+              { label: "Cost Controls", value: "Actual vs Estimate Ledger" },
+              { label: "Access Control", value: "7 Roles · Audit Logged" },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -105,10 +104,35 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-border-subtle pt-5 text-[11px] font-mono text-text-muted">
-          <span>Bharat InfraBuild Pvt. Ltd. (Demo Org)</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-5 text-[11px] font-mono text-text-muted">
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/arifshekh291172-web/NIRMAANOPS"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-text-primary"
+            >
+              GitHub <ExternalLink className="h-3 w-3" />
+            </a>
+            <a
+              href={`${API_BASE.replace(/\/api\/v1\/?$/, "")}/docs`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-text-primary"
+            >
+              API Docs <ExternalLink className="h-3 w-3" />
+            </a>
+            <a
+              href="https://render.com/deploy?repo=https://github.com/arifshekh291172-web/NIRMAANOPS"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-accent"
+            >
+              Deploy on Render <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
           <span className="flex items-center gap-1.5 text-emerald-400">
-            <Shield className="h-3.5 w-3.5" /> JWT + Rotating Refresh + RBAC
+            <Shield className="h-3.5 w-3.5" /> Role-protected session
           </span>
         </div>
       </div>
@@ -118,11 +142,11 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           <div className="mb-8">
             <h2 className="text-xl font-semibold tracking-tight text-text-primary">
-              Sign in to Command Center
+              Sign in
             </h2>
             <p className="mt-1 text-xs text-text-secondary">
-              Enter credentials or pick a seeded role account below (demo password documented in
-              README / DEMO_GUIDE: <code className="font-mono text-accent">Nirmaan@2026</code>).
+              Use your work email and password, or select a sample role below (default password:{" "}
+              <code className="font-mono text-accent">Nirmaan@2026</code>).
             </p>
           </div>
 

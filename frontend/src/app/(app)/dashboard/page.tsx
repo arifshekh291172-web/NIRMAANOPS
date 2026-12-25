@@ -129,9 +129,8 @@ export default function DashboardPage() {
   return (
     <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
       <PageHeader
-        title="Executive Command Center"
-        subtitle="Real-time database telemetry across projects, sites, workforce, materials, budgets, and governance."
-        badge={<Badge tone="ACTIVE">Live DB</Badge>}
+        title="Overview"
+        subtitle="Portfolio status across active projects, site crews, inventory alerts, and spending."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <select
@@ -173,6 +172,7 @@ export default function DashboardPage() {
           meta={`${k.total_projects} total · ${k.total_sites} sites`}
           icon={Building2}
           accent="orange"
+          href="/projects"
         />
         <StatCard
           label="Total Workforce"
@@ -180,6 +180,7 @@ export default function DashboardPage() {
           meta={`${k.assigned_workers} assigned · ${k.available_workers} free`}
           icon={Users}
           accent="sky"
+          href="/workforce"
         />
         <StatCard
           label="Attendance"
@@ -187,6 +188,7 @@ export default function DashboardPage() {
           meta={`${k.attendance_present}/${k.attendance_total_marked} (${k.attendance_reference_date})`}
           icon={CalendarCheck}
           accent="emerald"
+          href="/attendance"
         />
         <StatCard
           label="Avg Completion"
@@ -194,6 +196,7 @@ export default function DashboardPage() {
           meta={`${k.delayed_projects} delayed / high risk`}
           icon={TrendingUp}
           accent={k.delayed_projects > 0 ? "amber" : "emerald"}
+          href="/projects"
         />
         <StatCard
           label="Material Alerts"
@@ -201,13 +204,15 @@ export default function DashboardPage() {
           meta="Below min safety stock"
           icon={PackageX}
           accent={k.material_shortage_alerts > 0 ? "red" : "emerald"}
+          href="/inventory"
         />
         <StatCard
           label="Pending Approvals"
           value={k.pending_approvals}
-          meta="Awaiting governance sign-off"
+          meta="Awaiting review"
           icon={CheckSquare}
           accent={k.pending_approvals > 0 ? "amber" : "emerald"}
+          href="/approvals"
         />
       </div>
 
@@ -217,15 +222,17 @@ export default function DashboardPage() {
           <StatCard
             label="Approved Budgets"
             value={formatINR(k.total_budget, true)}
-            meta="Decimal-verified baseline"
+            meta="Across filtered projects"
             icon={IndianRupee}
+            href="/finance"
           />
           <StatCard
-            label="Actual Expenses"
+            label="Actual Spend"
             value={formatINR(k.total_expenses, true)}
-            meta="Approved & paid only"
+            meta="Approved & paid vouchers"
             icon={IndianRupee}
             accent="amber"
+            href="/finance"
           />
           <StatCard
             label="Remaining Budget"
@@ -233,6 +240,7 @@ export default function DashboardPage() {
             meta={`${k.budget_utilization_pct}% utilized`}
             icon={IndianRupee}
             accent={k.budget_utilization_pct > 85 ? "red" : "emerald"}
+            href="/finance"
           />
           <div className="flex flex-col justify-between rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5">
             <span className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
@@ -292,7 +300,15 @@ export default function DashboardPage() {
         </Card>
 
         <Card className="lg:col-span-5">
-          <CardHeader title="Project Risk Distribution" subtitle="5-factor ML/heuristic delay risk bands" />
+          <CardHeader
+            title="Project Risk Breakdown"
+            subtitle="Delay risk bands by schedule, crew, stock & spend"
+            action={
+              <Link href="/intelligence" className="flex items-center gap-1 text-[11px] text-accent hover:underline">
+                Details <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            }
+          />
           <div className="h-72 p-4 flex flex-col">
             <ResponsiveContainer width="100%" height="80%">
               <PieChart>
@@ -331,7 +347,15 @@ export default function DashboardPage() {
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
         {data.finance_visible && (
           <Card className="lg:col-span-6">
-            <CardHeader title="Monthly Actual Spending Trends" subtitle="Approved & paid expenses grouped by cost bucket" />
+            <CardHeader
+              title="Monthly Spending Trend"
+              subtitle="Approved & paid expenses by category"
+              action={
+                <Link href="/finance" className="flex items-center gap-1 text-[11px] text-accent hover:underline">
+                  Ledger <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              }
+            />
             <div className="h-64 p-4">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.monthly_spend_trends}>
@@ -350,7 +374,15 @@ export default function DashboardPage() {
         )}
 
         <Card className={data.finance_visible ? "lg:col-span-6" : "lg:col-span-12"}>
-          <CardHeader title="Site Workforce Performance" subtitle="Active assigned headcount vs target staffing" />
+          <CardHeader
+            title="Site Crew Coverage"
+            subtitle="Assigned headcount vs target staffing"
+            action={
+              <Link href="/sites" className="flex items-center gap-1 text-[11px] text-accent hover:underline">
+                Sites <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            }
+          />
           <div className="h-64 p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.site_performance}>
@@ -370,7 +402,15 @@ export default function DashboardPage() {
       {/* Workforce Utilization + Alerts & Timeline */}
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Card className="lg:col-span-6">
-          <CardHeader title="Workforce Utilization by Skill" subtitle="Assigned vs immediately available vs leave/unavailable" />
+          <CardHeader
+            title="Workforce by Trade"
+            subtitle="Assigned vs available bench vs leave"
+            action={
+              <Link href="/workforce?availability=AVAILABLE" className="flex items-center gap-1 text-[11px] text-accent hover:underline">
+                View Bench <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            }
+          />
           <div className="h-64 p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.workforce_utilization} layout="vertical" margin={{ left: 28 }}>
@@ -397,7 +437,11 @@ export default function DashboardPage() {
               <p className="p-4 text-xs text-text-muted">All inventories above safety stock.</p>
             ) : (
               data.shortage_alerts.map((s: any) => (
-                <div key={s.inventory_id} className="px-4 py-2.5">
+                <Link
+                  key={s.inventory_id}
+                  href="/inventory"
+                  className="block px-4 py-2.5 transition-colors hover:bg-bg-hover/60"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-medium text-text-primary truncate">{s.material_name}</span>
                     <Badge tone="CRITICAL">LOW</Badge>
@@ -408,28 +452,46 @@ export default function DashboardPage() {
                   <p className="mt-0.5 font-mono text-[11px] text-red-400">
                     {s.net_available} {s.unit} net / {s.min_stock_level} min
                   </p>
-                </div>
+                </Link>
               ))
             )}
           </div>
         </Card>
 
         <Card className="lg:col-span-3">
-          <CardHeader title="Operational Timeline" subtitle="Latest immutable audit entries" />
+          <CardHeader title="Recent Activity" subtitle="Latest logged changes" />
           <div className="divide-y divide-border-subtle max-h-64 overflow-y-auto">
-            {data.activity_timeline.map((ev: any) => (
-              <div key={ev.id} className="px-4 py-2.5">
-                <div className="text-[11px] font-medium text-text-primary leading-snug">
-                  {ev.action.replaceAll("_", " ")}
-                </div>
-                <div className="mt-0.5 text-[10px] text-text-muted">
-                  {ev.actor_email} · <span className="font-mono">{ev.actor_role}</span>
-                </div>
-                <div className="mt-0.5 font-mono text-[10px] text-text-muted">
-                  {formatDateTime(ev.created_at)}
-                </div>
-              </div>
-            ))}
+            {data.activity_timeline.map((ev: any) => {
+              const targetHref =
+                ev.entity_type === "project" ? "/projects" :
+                ev.entity_type === "site" ? "/sites" :
+                ev.entity_type === "worker" ? "/workforce" :
+                ev.entity_type === "workforce_requirement" ? "/allocation" :
+                ev.entity_type === "attendance" ? "/attendance" :
+                ev.entity_type === "inventory" || ev.entity_type === "purchase_order" ? "/inventory" :
+                ev.entity_type === "equipment" ? "/equipment" :
+                ev.entity_type === "expense" || ev.entity_type === "budget" ? "/finance" :
+                ev.entity_type === "approval" ? "/approvals" :
+                ev.entity_type === "operational_event" || ev.entity_type === "simulation_scenario" ? "/simulations" :
+                "/control-tower";
+              return (
+                <Link
+                  key={ev.id}
+                  href={targetHref}
+                  className="block px-4 py-2.5 transition-colors hover:bg-bg-hover/60"
+                >
+                  <div className="text-[11px] font-medium text-text-primary leading-snug">
+                    {ev.action.replaceAll("_", " ")}
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-text-muted">
+                    {ev.actor_email} · <span className="font-mono">{ev.actor_role}</span>
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] text-text-muted">
+                    {formatDateTime(ev.created_at)}
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </Card>
       </div>

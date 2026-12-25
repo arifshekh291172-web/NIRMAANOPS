@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { RotateCcw, ShieldCheck } from "lucide-react";
+import { ExternalLink, RotateCcw, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
-import { apiFetch } from "@/lib/api";
+import { API_BASE, apiFetch } from "@/lib/api";
 import { formatDateTime } from "@/lib/utils";
 import { Badge, Button, Card, CardHeader, PageHeader, StatCard } from "@/components/ui/primitives";
 
@@ -48,12 +48,12 @@ export default function AdminPage() {
   return (
     <div>
       <PageHeader
-        title="Platform Administration & Audit Governance"
-        subtitle="System diagnostics, RBAC roles, user access control, immutable audit trail, and one-click demo environment reset."
+        title="Settings & Audit Log"
+        subtitle="System runtime status, user accounts, role permissions, activity log, and sample dataset reset."
         badge={<Badge tone="ACTIVE"><ShieldCheck className="h-3 w-3" /> Super Admin</Badge>}
         actions={
           <Button variant="danger" size="sm" onClick={resetDemo} disabled={resetting}>
-            <RotateCcw className="h-3.5 w-3.5" /> {resetting ? "Resetting…" : "Reset Demo Dataset"}
+            <RotateCcw className="h-3.5 w-3.5" /> {resetting ? "Resetting…" : "Reset Sample Data"}
           </Button>
         }
       />
@@ -70,11 +70,39 @@ export default function AdminPage() {
         />
       </div>
 
-      <Card className="mt-4 p-3.5 text-xs text-text-secondary">
-        <strong className="text-text-primary">Database Runtime: </strong>
-        <span className="font-mono">{data.system.database_dialect}</span> · Environment:{" "}
-        <span className="font-mono">{data.system.environment}</span> · Active WS clients:{" "}
-        <span className="font-mono">{data.system.ws_connections}</span>
+      <Card className="mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5 text-xs text-text-secondary">
+        <div>
+          <strong className="text-text-primary">Runtime: </strong>
+          <span className="font-mono">{data.system.database_dialect}</span> · Environment:{" "}
+          <span className="font-mono">{data.system.environment}</span> · WS clients:{" "}
+          <span className="font-mono">{data.system.ws_connections}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-[11px]">
+          <a
+            href={`${API_BASE}/health`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-emerald-400 hover:underline"
+          >
+            Health JSON <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href={`${API_BASE.replace(/\/api\/v1\/?$/, "")}/docs`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-text-primary hover:text-accent"
+          >
+            Swagger API <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href="https://github.com/arifshekh291172-web/NIRMAANOPS"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-text-primary hover:text-accent"
+          >
+            GitHub <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
       </Card>
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">

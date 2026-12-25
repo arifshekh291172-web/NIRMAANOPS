@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { MapPin, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, MapPin, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -54,7 +55,12 @@ export default function SitesPage() {
                   <div>
                     <span className="font-mono text-[10px] text-accent">{s.code}</span>
                     <h3 className="text-sm font-semibold text-text-primary">{s.name}</h3>
-                    <p className="text-[11px] text-text-secondary">{s.project_name}</p>
+                    <Link
+                      href={`/projects/${s.project_id}`}
+                      className="inline-flex items-center gap-0.5 text-[11px] text-text-secondary hover:text-accent"
+                    >
+                      {s.project_name} <ArrowUpRight className="h-3 w-3" />
+                    </Link>
                   </div>
                   <Badge tone={s.status}>{s.status}</Badge>
                 </div>
@@ -77,23 +83,31 @@ export default function SitesPage() {
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3">
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
                 <span className={`flex items-center gap-1 text-[11px] ${s.safety_issues_count ? "text-red-400" : "text-emerald-400"}`}>
                   <ShieldAlert className="h-3.5 w-3.5" /> {s.safety_issues_count} safety alert(s)
                 </span>
-                {hasPermission("sites:progress") && (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => {
-                      setEditing(s);
-                      setNotes(s.daily_notes || "");
-                      setSafety(String(s.safety_issues_count));
-                    }}
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/workforce?site_id=${s.id}`}
+                    className="rounded border border-border-subtle px-2 py-1 text-[11px] text-text-secondary hover:border-border-strong hover:text-text-primary"
                   >
-                    Log Update
-                  </Button>
-                )}
+                    Crew ({s.assigned_workers})
+                  </Link>
+                  {hasPermission("sites:progress") && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => {
+                        setEditing(s);
+                        setNotes(s.daily_notes || "");
+                        setSafety(String(s.safety_issues_count));
+                      }}
+                    >
+                      Log Update
+                    </Button>
+                  )}
+                </div>
               </div>
             </Card>
           );

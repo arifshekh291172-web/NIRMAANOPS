@@ -9,9 +9,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "NIRMAANOPS — Enterprise Construction Operations & Intelligence",
+  title: "NIRMAANOPS — Construction Operations",
   description:
-    "Unified construction operations ERP connecting workforce, sites, materials, finances, AI forecasting, what-if simulation, and governance approvals.",
+    "Manage construction projects, active sites, crew scheduling, attendance, material stock, budgets, and approvals in one workspace.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

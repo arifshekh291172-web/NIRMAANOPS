@@ -47,11 +47,10 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="NIRMAANOPS API",
-    description=(
-        "Enterprise Construction Operations & Intelligence Platform "
-        "(SENSE → CONNECT → ANALYZE → PREDICT → DECIDE → EXECUTE → MONITOR)"
-    ),
+    description="Construction operations backend for projects, sites, workforce scheduling, inventory, financials, and approvals.",
     version=settings.APP_VERSION,
+    docs_url="/docs",
+    redoc_url="/redoc",
     lifespan=lifespan,
 )
 

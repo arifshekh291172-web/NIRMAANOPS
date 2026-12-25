@@ -15,6 +15,7 @@ export default function WorkforcePage() {
   const [search, setSearch] = useState("");
   const [skillFilter, setSkillFilter] = useState("");
   const [availFilter, setAvailFilter] = useState("");
+  const [siteFilter, setSiteFilter] = useState("");
   const [selected, setSelected] = useState<any | null>(null);
   const [openAdd, setOpenAdd] = useState(false);
   const [form, setForm] = useState({
@@ -33,8 +34,20 @@ export default function WorkforcePage() {
     if (search) p.set("q", search);
     if (skillFilter) p.set("skill_id", skillFilter);
     if (availFilter) p.set("availability", availFilter);
+    if (siteFilter) p.set("site_id", siteFilter);
     apiFetch<any[]>(`/workers?${p.toString()}`).then(setWorkers).catch((e) => toast.error(e.message));
-  }, [search, skillFilter, availFilter]);
+  }, [search, skillFilter, availFilter, siteFilter]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const av = params.get("availability");
+    const st = params.get("site_id");
+    const qParam = params.get("q");
+    if (av) setAvailFilter(av.toUpperCase());
+    if (st) setSiteFilter(st);
+    if (qParam) setSearch(qParam);
+  }, []);
 
   useEffect(() => {
     apiFetch<{ skills: any[]; shifts: any[] }>("/meta/skills-shifts").then((m) => {

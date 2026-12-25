@@ -23,6 +23,8 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
+import { API_BASE } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import { Topbar } from "./Topbar";
@@ -34,15 +36,15 @@ const NAV_ITEMS = [
   { group: "Operations", label: "Sites", href: "/sites", icon: MapPin, perm: "projects:read" },
   { group: "Operations", label: "Workforce", href: "/workforce", icon: Users, perm: "workforce:read" },
   { group: "Operations", label: "Attendance", href: "/attendance", icon: CalendarCheck, perm: "attendance:read" },
-  { group: "Operations", label: "Allocation Intel", href: "/allocation", icon: Cpu, perm: "allocation:read" },
+  { group: "Operations", label: "Allocation", href: "/allocation", icon: Cpu, perm: "allocation:read" },
   { group: "Resources", label: "Inventory", href: "/inventory", icon: Boxes, perm: "inventory:read" },
   { group: "Resources", label: "Equipment", href: "/equipment", icon: Truck, perm: "equipment:read" },
   { group: "Resources", label: "Finance", href: "/finance", icon: IndianRupee, perm: "finance:read" },
-  { group: "Intelligence", label: "AI Intelligence", href: "/intelligence", icon: Bot, perm: "ai:read" },
-  { group: "Intelligence", label: "Simulations", href: "/simulations", icon: FlaskConical, perm: "ai:read" },
+  { group: "Planning", label: "Intelligence", href: "/intelligence", icon: Bot, perm: "ai:read" },
+  { group: "Planning", label: "Simulations", href: "/simulations", icon: FlaskConical, perm: "ai:read" },
   { group: "Governance", label: "Approvals", href: "/approvals", icon: CheckSquare, perm: "approvals:read" },
   { group: "Governance", label: "Reports", href: "/reports", icon: BarChart3, perm: "reports:read" },
-  { group: "Governance", label: "Administration", href: "/admin", icon: ShieldCheck, perm: "admin:manage" },
+  { group: "Governance", label: "Settings", href: "/admin", icon: ShieldCheck, perm: "admin:manage" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -75,6 +77,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const visible = NAV_ITEMS.filter((it) => hasPermission(it.perm));
   const groups = Array.from(new Set(visible.map((i) => i.group)));
 
+  const apiOrigin = API_BASE.replace(/\/api\/v1\/?$/, "");
+
   const sidebarContent = (
     <div className="flex h-full flex-col bg-bg-surface">
       <div className="flex h-14 items-center gap-2.5 border-b border-border-subtle px-4">
@@ -82,11 +86,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <HardHat className="h-4 w-4" />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold tracking-tight text-text-primary leading-none">
+          <Link href="/dashboard" className="text-sm font-semibold tracking-tight text-text-primary leading-none hover:text-accent transition-colors">
             NIRMAAN<span className="text-accent">OPS</span>
-          </div>
-          <div className="mt-0.5 text-[10px] font-mono uppercase tracking-widest text-text-muted">
-            Enterprise ERP
+          </Link>
+          <div className="mt-0.5 text-[10px] font-mono text-text-muted">
+            Site Operations
           </div>
         </div>
         <button className="lg:hidden text-text-muted" onClick={() => setMobileOpen(false)}>
@@ -129,15 +133,38 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="border-t border-border-subtle p-3">
         <div className="rounded-md border border-border-subtle bg-bg-canvas px-2.5 py-2">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
-              SENSE → ACT → MONITOR
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-[11px] font-medium text-text-primary">
+              {user.organization_name}
             </span>
+            <span className="font-mono text-[10px] text-emerald-400">v1.0</span>
           </div>
-          <p className="mt-1 truncate text-[11px] font-medium text-text-primary">
-            {user.organization_name}
-          </p>
+          <div className="mt-2 flex items-center gap-3 border-t border-border-subtle pt-1.5 text-[10px] text-text-muted">
+            <a
+              href={`${apiOrigin}/docs`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-text-primary"
+            >
+              API Docs <ExternalLink className="h-2.5 w-2.5" />
+            </a>
+            <a
+              href="https://github.com/arifshekh291172-web/NIRMAANOPS"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-text-primary"
+            >
+              GitHub <ExternalLink className="h-2.5 w-2.5" />
+            </a>
+            <a
+              href={`${API_BASE}/health`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-emerald-400"
+            >
+              Status
+            </a>
+          </div>
         </div>
       </div>
     </div>

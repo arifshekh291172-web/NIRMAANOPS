@@ -140,9 +140,9 @@ export default function SimulationsPage() {
   return (
     <div>
       <PageHeader
-        title="What-If Simulations & Dynamic Event Engine"
-        subtitle="Sandboxed decision testing (never modifies live tables) + 10 judge-ready operational event injectors with before/after telemetry."
-        badge={<Badge tone="ACTIVE"><ShieldCheck className="h-3 w-3" /> Isolated Sandbox</Badge>}
+        title="What-If Simulations & Disruption Testing"
+        subtitle="Preview staffing transfers, material price swings, and schedule changes without altering live records."
+        badge={<Badge tone="ACTIVE"><ShieldCheck className="h-3 w-3" /> Read-Only Sandbox</Badge>}
       />
 
       {/* Section 1: What-If Simulation Engine */}
@@ -319,11 +319,11 @@ export default function SimulationsPage() {
         </Card>
       </div>
 
-      {/* Section 2: Dynamic Hackathon Event Injection Center */}
+      {/* Section 2: Disruption Stress-Test Scenarios */}
       <Card className="mt-6">
         <CardHeader
-          title="Dynamic Hackathon Event Injection Center"
-          subtitle="Trigger unexpected real-world disruptions during live demonstrations. Recalculates metrics & broadcasts to Control Tower (marked SIMULATED)."
+          title="Disruption Scenarios"
+          subtitle="Stress-test how sudden absences, stock drops, or equipment failures affect projects. Events are labeled SIMULATED in Control Tower."
           action={<Zap className="h-4 w-4 text-amber-400" />}
         />
         <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
