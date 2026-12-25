@@ -106,7 +106,7 @@ export default function ProjectsPage() {
               </div>
               <Link
                 href={`/projects/${p.id}`}
-                className="flex shrink-0 items-center gap-1 rounded border border-border-strong bg-bg-elevated px-2.5 py-1 text-[11px] font-medium text-text-primary hover:border-accent hover:text-accent"
+                className="flex shrink-0 items-center gap-1 rounded border border-border-strong bg-slate-200/80 px-2.5 py-1 text-[11px] font-medium text-text-primary hover:border-accent hover:text-accent"
               >
                 Dashboard <ArrowRight className="h-3 w-3" />
               </Link>
@@ -117,7 +117,7 @@ export default function ProjectsPage() {
                 <span className="text-text-secondary">Weighted Completion</span>
                 <span className="font-mono font-medium text-text-primary">{p.completion_pct}%</span>
               </div>
-              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-bg-elevated">
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
                 <div className="h-full rounded-full bg-emerald-500" style={{ width: `${p.completion_pct}%` }} />
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function ProjectsPage() {
                   </div>
                   <div>
                     <div className="text-text-muted">Budget Used</div>
-                    <div className={`font-mono ${p.budget_utilization_pct > 85 ? "text-red-400" : "text-amber-400"}`}>
+                    <div className={`font-mono ${p.budget_utilization_pct > 85 ? "text-red-600" : "text-amber-700"}`}>
                       {p.budget_utilization_pct}%
                     </div>
                   </div>

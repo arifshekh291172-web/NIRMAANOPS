@@ -44,16 +44,16 @@ export function formatDateTime(iso: string | null | undefined): string {
 export function statusTone(status: string): string {
   const s = status?.toUpperCase() || "";
   if (["ACTIVE", "APPROVED", "COMPLETED", "PAID", "AVAILABLE", "PRESENT", "FULFILLED", "LOW", "RECEIVED", "SUCCESS", "IN_USE", "OK"].includes(s)) {
-    return "bg-emerald-500/12 text-emerald-400 border-emerald-500/25";
+    return "bg-emerald-50 text-emerald-700 border-emerald-200";
   }
   if (["HIGH", "CRITICAL", "DELAYED", "BREAKDOWN", "REJECTED", "OVERDUE", "ABSENT", "SICK", "UNAVAILABLE", "SHORTAGE"].includes(s)) {
-    return "bg-red-500/12 text-red-400 border-red-500/25";
+    return "bg-red-50 text-red-700 border-red-200";
   }
   if (["MEDIUM", "PENDING", "UNDER_REVIEW", "REQUESTED", "ON_HOLD", "MAINTENANCE", "HALF_DAY", "PARTIAL", "PARTIALLY_FILLED", "WARNING", "IDLE", "TIGHT", "OPEN", "SCHEDULED", "COMMITTED"].includes(s)) {
-    return "bg-amber-500/12 text-amber-400 border-amber-500/25";
+    return "bg-amber-50 text-amber-800 border-amber-200";
   }
   if (["ASSIGNED", "IN_PROGRESS", "OVERTIME", "PLANNED", "UPCOMING", "INFO"].includes(s)) {
-    return "bg-sky-500/12 text-sky-400 border-sky-500/25";
+    return "bg-sky-50 text-sky-700 border-sky-200";
   }
-  return "bg-zinc-500/15 text-zinc-300 border-zinc-500/25";
+  return "bg-slate-100 text-slate-700 border-slate-200";
 }

@@ -96,9 +96,9 @@ export default function EquipmentPage() {
                   <span className="text-text-secondary">Asset Health Score</span>
                   <span className="font-mono text-text-primary">{eq.health_score}%</span>
                 </div>
-                <div className="mt-1 h-1.5 rounded-full bg-bg-elevated overflow-hidden">
+                <div className="mt-1 h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${eq.health_score < 50 ? "bg-red-500" : eq.health_score < 75 ? "bg-amber-400" : "bg-emerald-500"}`}
+                    className={`h-full rounded-full ${eq.health_score < 50 ? "bg-red-500" : eq.health_score < 75 ? "bg-amber-500" : "bg-emerald-500"}`}
                     style={{ width: `${eq.health_score}%` }}
                   />
                 </div>

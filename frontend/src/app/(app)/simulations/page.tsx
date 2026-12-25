@@ -287,7 +287,7 @@ export default function SimulationsPage() {
                     ))}
                   </dl>
                 </div>
-                <div className="rounded border border-accent/35 bg-accent/6 p-3">
+                <div className="rounded border border-orange-200 bg-orange-50/70 p-3">
                   <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-accent">Proposed Scenario</div>
                   <dl className="space-y-1 text-[11px]">
                     {Object.entries(latestSim.proposed || {}).map(([k, v]: [string, any]) => (
@@ -324,7 +324,7 @@ export default function SimulationsPage() {
         <CardHeader
           title="Disruption Scenarios"
           subtitle="Stress-test how sudden absences, stock drops, or equipment failures affect projects. Events are labeled SIMULATED in Control Tower."
-          action={<Zap className="h-4 w-4 text-amber-400" />}
+          action={<Zap className="h-4 w-4 text-amber-600" />}
         />
         <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
           {catalog.map((evt) => (

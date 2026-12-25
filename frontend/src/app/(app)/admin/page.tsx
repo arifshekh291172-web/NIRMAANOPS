@@ -82,7 +82,7 @@ export default function AdminPage() {
             href={`${API_BASE}/health`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-emerald-400 hover:underline"
+            className="inline-flex items-center gap-1 text-emerald-700 hover:underline"
           >
             Health JSON <ExternalLink className="h-3 w-3" />
           </a>

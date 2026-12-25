@@ -141,7 +141,7 @@ export default function InventoryPage() {
                 </td>
                 <td className="px-4 py-2.5 font-mono">{row.quantity_available} {row.unit}</td>
                 <td className="px-4 py-2.5 font-mono text-text-secondary">{row.quantity_reserved}</td>
-                <td className={`px-4 py-2.5 font-mono font-semibold ${row.low_stock ? "text-red-400" : "text-emerald-400"}`}>
+                <td className={`px-4 py-2.5 font-mono font-semibold ${row.low_stock ? "text-red-600" : "text-emerald-700"}`}>
                   {row.net_available}
                 </td>
                 <td className="px-4 py-2.5 font-mono text-text-muted">{row.min_stock_level}</td>

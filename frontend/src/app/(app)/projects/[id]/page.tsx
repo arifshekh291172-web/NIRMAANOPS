@@ -91,7 +91,7 @@ export default function ProjectDetailPage() {
       {risk && risk.drivers.length > 0 && (
         <div className="mt-4 rounded-lg border border-border-subtle bg-bg-surface p-3.5">
           <div className="flex items-center gap-2 text-xs font-semibold text-text-primary">
-            <AlertTriangle className="h-3.5 w-3.5 text-amber-400" /> Explainable Risk Drivers ({risk.risk_level})
+            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" /> Explainable Risk Drivers ({risk.risk_level})
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
             {risk.drivers.map((d: string, i: number) => (
@@ -133,7 +133,7 @@ export default function ProjectDetailPage() {
                           <span className="font-mono text-[10px] text-accent">{t.code}</span>
                           <span className="truncate text-xs font-medium text-text-primary">{t.title}</span>
                           {t.is_critical_path && (
-                            <span className="rounded bg-red-500/15 px-1 text-[9px] font-mono text-red-400">CP</span>
+                            <span className="rounded bg-red-50 px-1 text-[9px] font-mono text-red-700 border border-red-200">CP</span>
                           )}
                         </div>
                         <div className="mt-0.5 text-[10px] text-text-muted">
@@ -142,7 +142,7 @@ export default function ProjectDetailPage() {
                       </div>
 
                       <div className="col-span-12 md:col-span-5">
-                        <div className="relative h-5 rounded bg-bg-elevated">
+                        <div className="relative h-5 rounded bg-slate-200/80">
                           <div className="absolute inset-y-0 w-px bg-accent/70 z-10" style={{ left: `${todayPct}%` }} />
                           <div
                             className={`absolute top-1 h-3 rounded-xs ${barColor}`}
@@ -189,9 +189,9 @@ export default function ProjectDetailPage() {
               <div key={m.id} className="flex items-center justify-between px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   {m.status === "COMPLETED" ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   ) : (
-                    <Flag className={`h-4 w-4 ${m.status === "OVERDUE" ? "text-red-400" : "text-accent"}`} />
+                    <Flag className={`h-4 w-4 ${m.status === "OVERDUE" ? "text-red-600" : "text-accent"}`} />
                   )}
                   <div>
                     <div className="text-xs font-medium text-text-primary">{m.title}</div>

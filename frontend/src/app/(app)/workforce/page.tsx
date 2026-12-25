@@ -174,7 +174,7 @@ export default function WorkforcePage() {
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-1.5">
                       <span className="text-text-primary">{w.primary_skill}</span>
-                      {isVerified && <CheckCircle2 className="h-3 w-3 text-emerald-400" />}
+                      {isVerified && <CheckCircle2 className="h-3 w-3 text-emerald-700" />}
                     </div>
                   </td>
                   <td className="px-4 py-2.5 font-mono text-text-secondary">{w.experience_years}y</td>
@@ -187,7 +187,7 @@ export default function WorkforcePage() {
                         <div className="text-[10px] text-text-muted truncate max-w-[180px]">{w.current_project_name}</div>
                       </div>
                     ) : (
-                      <span className="text-emerald-400 text-[11px]">Unassigned (Bench)</span>
+                      <span className="text-emerald-700 text-[11px]">Unassigned (Bench)</span>
                     )}
                   </td>
                   <td className="px-4 py-2.5"><Badge tone={w.availability_status}>{w.availability_status}</Badge></td>
@@ -223,7 +223,7 @@ export default function WorkforcePage() {
               </div>
               <div className="rounded border border-border-subtle bg-bg-canvas p-2.5">
                 <div className="text-[10px] text-text-muted">Attendance %</div>
-                <div className="mt-1 font-mono text-xs text-emerald-400">{selected.attendance_summary.attendance_pct}%</div>
+                <div className="mt-1 font-mono text-xs text-emerald-700">{selected.attendance_summary.attendance_pct}%</div>
               </div>
               <div className="rounded border border-border-subtle bg-bg-canvas p-2.5">
                 <div className="text-[10px] text-text-muted">Recent Wages</div>
@@ -243,7 +243,7 @@ export default function WorkforcePage() {
                     ) : hasPermission("workforce:write") ? (
                       <button
                         onClick={() => verifySkill(selected.worker.id, sk.skill_id)}
-                        className="inline-flex items-center gap-1 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] text-accent hover:bg-accent/25"
+                        className="inline-flex items-center gap-1 rounded bg-orange-50 px-1.5 py-0.5 text-[10px] text-orange-700 border border-orange-200 hover:bg-orange-100"
                       >
                         <UserCheck className="h-3 w-3" /> Verify
                       </button>

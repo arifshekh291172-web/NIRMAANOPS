@@ -46,18 +46,19 @@ import {
 } from "@/components/ui/primitives";
 
 const RISK_COLORS: Record<string, string> = {
-  LOW: "#10B981",
-  MEDIUM: "#F59E0B",
-  HIGH: "#F97316",
-  CRITICAL: "#EF4444",
+  LOW: "#059669",
+  MEDIUM: "#D97706",
+  HIGH: "#EA580C",
+  CRITICAL: "#DC2626",
 };
 
 const tooltipStyle = {
-  backgroundColor: "#17171C",
-  border: "1px solid #32323D",
+  backgroundColor: "#FFFFFF",
+  border: "1px solid #E2E5EB",
   borderRadius: "6px",
   fontSize: "11px",
-  color: "#F4F4F5",
+  color: "#111827",
+  boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
 };
 
 export default function DashboardPage() {
@@ -116,7 +117,7 @@ export default function DashboardPage() {
   if (error) {
     return (
       <Card className="p-6 text-center">
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-red-600">{error}</p>
         <Button className="mt-3" onClick={load}>
           Retry
         </Button>
@@ -249,7 +250,7 @@ export default function DashboardPage() {
             <div className="mt-2 flex flex-wrap gap-1.5">
               <Link
                 href="/allocation"
-                className="rounded border border-accent/30 bg-accent/12 px-2 py-1 text-[11px] font-medium text-accent hover:bg-accent/20"
+                className="rounded border border-orange-200 bg-orange-50 px-2 py-1 text-[11px] font-medium text-orange-700 hover:bg-orange-100"
               >
                 Allocate Crew
               </Link>
@@ -285,14 +286,14 @@ export default function DashboardPage() {
           <div className="h-72 p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.project_comparison}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
-                <XAxis dataKey="code" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis unit="%" tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                <XAxis dataKey="code" tick={{ fill: "#4B5563", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis unit="%" tick={{ fill: "#6B7280", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="completion_pct" name="Weighted Progress %" fill="#10B981" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="completion_pct" name="Weighted Progress %" fill="#059669" radius={[3, 3, 0, 0]} />
                 {data.finance_visible && (
-                  <Bar dataKey="budget_utilization_pct" name="Budget Used %" fill="#F97316" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="budget_utilization_pct" name="Budget Used %" fill="#EA580C" radius={[3, 3, 0, 0]} />
                 )}
               </BarChart>
             </ResponsiveContainer>
@@ -359,14 +360,14 @@ export default function DashboardPage() {
             <div className="h-64 p-4">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.monthly_spend_trends}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
-                  <XAxis dataKey="month" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis tickFormatter={(v) => `${(v / 1e7).toFixed(1)}Cr`} tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                  <XAxis dataKey="month" tick={{ fill: "#4B5563", fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <YAxis tickFormatter={(v) => `${(v / 1e7).toFixed(1)}Cr`} tick={{ fill: "#6B7280", fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v: any) => formatINR(Number(v), true)} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="monotone" dataKey="actual" name="Total Actual" stroke="#F97316" strokeWidth={2} dot={{ r: 3 }} />
-                  <Line type="monotone" dataKey="material" name="Material" stroke="#38BDF8" strokeWidth={1.5} dot={false} />
-                  <Line type="monotone" dataKey="labor" name="Labor" stroke="#10B981" strokeWidth={1.5} dot={false} />
+                  <Line type="monotone" dataKey="actual" name="Total Actual" stroke="#EA580C" strokeWidth={2} dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="material" name="Material" stroke="#0284C7" strokeWidth={1.5} dot={false} />
+                  <Line type="monotone" dataKey="labor" name="Labor" stroke="#059669" strokeWidth={1.5} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -386,13 +387,13 @@ export default function DashboardPage() {
           <div className="h-64 p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.site_performance}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
-                <XAxis dataKey="site_code" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                <XAxis dataKey="site_code" tick={{ fill: "#4B5563", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: "#6B7280", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="assigned" name="Assigned" fill="#F97316" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="target" name="Target" fill="#32323D" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="assigned" name="Assigned" fill="#EA580C" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="target" name="Target" fill="#CBD5E1" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -414,13 +415,13 @@ export default function DashboardPage() {
           <div className="h-64 p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.workforce_utilization} layout="vertical" margin={{ left: 28 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#22222A" horizontal={false} />
-                <XAxis type="number" tick={{ fill: "#71717A", fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis dataKey="skill" type="category" width={115} tick={{ fill: "#A1A1AA", fontSize: 10 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" horizontal={false} />
+                <XAxis type="number" tick={{ fill: "#6B7280", fontSize: 10 }} axisLine={false} tickLine={false} />
+                <YAxis dataKey="skill" type="category" width={115} tick={{ fill: "#4B5563", fontSize: 10 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
-                <Bar dataKey="assigned" stackId="a" name="Assigned" fill="#38BDF8" />
-                <Bar dataKey="available" stackId="a" name="Available" fill="#10B981" />
-                <Bar dataKey="unavailable" stackId="a" name="Leave/Unavail" fill="#EF4444" radius={[0, 3, 3, 0]} />
+                <Bar dataKey="assigned" stackId="a" name="Assigned" fill="#0284C7" />
+                <Bar dataKey="available" stackId="a" name="Available" fill="#059669" />
+                <Bar dataKey="unavailable" stackId="a" name="Leave/Unavail" fill="#DC2626" radius={[0, 3, 3, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -430,7 +431,7 @@ export default function DashboardPage() {
           <CardHeader
             title="Material Shortage Alerts"
             subtitle="Net available below minimum"
-            action={<AlertTriangle className="h-4 w-4 text-red-400" />}
+            action={<AlertTriangle className="h-4 w-4 text-red-600" />}
           />
           <div className="divide-y divide-border-subtle max-h-64 overflow-y-auto">
             {data.shortage_alerts.length === 0 ? (
@@ -449,7 +450,7 @@ export default function DashboardPage() {
                   <p className="mt-0.5 flex items-center gap-1 text-[11px] text-text-muted">
                     <MapPin className="h-3 w-3" /> {s.site_name}
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] text-red-400">
+                  <p className="mt-0.5 font-mono text-[11px] text-red-600">
                     {s.net_available} {s.unit} net / {s.min_stock_level} min
                   </p>
                 </Link>

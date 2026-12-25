@@ -96,14 +96,14 @@ export default function FinancePage() {
         <div className="h-72 p-4">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={summary.projects}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
-              <XAxis dataKey="project_code" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} />
-              <YAxis tickFormatter={(v) => `${(v / 1e7).toFixed(1)}Cr`} tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} />
-              <Tooltip contentStyle={{ backgroundColor: "#17171C", border: "1px solid #32323D", fontSize: 11 }} formatter={(v: any) => formatINR(Number(v), true)} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+              <XAxis dataKey="project_code" tick={{ fill: "#4B5563", fontSize: 11 }} axisLine={false} />
+              <YAxis tickFormatter={(v) => `${(v / 1e7).toFixed(1)}Cr`} tick={{ fill: "#6B7280", fontSize: 11 }} axisLine={false} />
+              <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E5EB", color: "#111827", fontSize: 11, boxShadow: "0 4px 12px rgba(15,23,42,0.08)" }} formatter={(v: any) => formatINR(Number(v), true)} />
               <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Bar dataKey="approved_budget" name="Approved Budget" fill="#32323D" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="actual_expenses" name="Actual Expenses" fill="#F97316" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="estimated_commitments" name="Estimated Commitments" fill="#38BDF8" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="approved_budget" name="Approved Budget" fill="#CBD5E1" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="actual_expenses" name="Actual Expenses" fill="#EA580C" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="estimated_commitments" name="Estimated Commitments" fill="#0284C7" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -154,7 +154,7 @@ export default function FinancePage() {
                     <div className="font-mono text-[10px] text-text-muted">{p.payment_ref} · Due {formatDate(p.due_date)}</div>
                   </div>
                   <div className="text-right">
-                    <div className={`font-mono ${p.direction === "CLIENT_INFLOW" ? "text-emerald-400" : "text-text-primary"}`}>
+                    <div className={`font-mono ${p.direction === "CLIENT_INFLOW" ? "text-emerald-700" : "text-text-primary"}`}>
                       {p.direction === "CLIENT_INFLOW" ? "+" : "-"}{formatINR(p.amount, true)}
                     </div>
                     <Badge tone={p.status}>{p.status}</Badge>

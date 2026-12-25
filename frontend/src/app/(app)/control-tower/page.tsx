@@ -68,7 +68,7 @@ export default function ControlTowerPage() {
         actions={
           <Link
             href="/simulations"
-            className="rounded-md border border-accent/40 bg-accent/15 px-3 py-1.5 text-xs font-medium text-accent hover:bg-accent/25"
+            className="rounded-md border border-accent/40 bg-orange-50 px-3 py-1.5 text-xs font-medium text-orange-700 hover:bg-orange-100 border border-orange-200"
           >
             Simulate Scenario →
           </Link>
@@ -108,14 +108,14 @@ export default function ControlTowerPage() {
                         <span className="text-text-secondary">
                           Workers: <strong className="font-mono text-text-primary">{s.active_workers}/{s.target_workforce}</strong>
                         </span>
-                        <span className={`font-mono ${pct < 75 ? "text-red-400" : "text-emerald-400"}`}>{pct}%</span>
+                        <span className={`font-mono ${pct < 75 ? "text-red-600" : "text-emerald-700"}`}>{pct}%</span>
                       </div>
-                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-bg-elevated">
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
                         <div className={`h-full rounded-full ${pct < 75 ? "bg-red-500" : pct < 95 ? "bg-amber-400" : "bg-emerald-500"}`} style={{ width: `${pct}%` }} />
                       </div>
                       <div className="mt-2 flex items-center justify-between text-[10px] text-text-muted">
                         <span>Open slots: <strong className="text-accent">{s.open_requirements}</strong></span>
-                        <span>Safety issues: <strong className={s.safety_issues_count ? "text-red-400" : "text-emerald-400"}>{s.safety_issues_count}</strong></span>
+                        <span>Safety issues: <strong className={s.safety_issues_count ? "text-red-600" : "text-emerald-700"}>{s.safety_issues_count}</strong></span>
                       </div>
                     </Link>
                   );
@@ -182,7 +182,7 @@ export default function ControlTowerPage() {
                 {snap.equipment_alerts.map((eq: any) => (
                   <div key={eq.id} className="flex items-center justify-between px-4 py-3">
                     <div className="flex items-center gap-2.5">
-                      <AlertTriangle className="h-4 w-4 text-red-400" />
+                      <AlertTriangle className="h-4 w-4 text-red-600" />
                       <div>
                         <div className="text-xs font-medium text-text-primary">{eq.name}</div>
                         <div className="font-mono text-[10px] text-text-muted">{eq.asset_code} · Health {eq.health_score}%</div>

@@ -16,19 +16,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body className={`${inter.variable} ${mono.variable} font-sans bg-bg-canvas text-text-primary`}>
         <AuthProvider>
           <FilterProvider>
             {children}
             <Toaster
-              theme="dark"
+              theme="light"
               position="bottom-right"
               toastOptions={{
                 style: {
-                  background: "#17171C",
-                  border: "1px solid #32323D",
-                  color: "#F4F4F5",
+                  background: "#FFFFFF",
+                  border: "1px solid #E2E5EB",
+                  color: "#111827",
+                  boxShadow: "0 4px 14px rgba(15, 23, 42, 0.08)",
                 },
               }}
             />

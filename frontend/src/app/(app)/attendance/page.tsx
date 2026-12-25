@@ -111,15 +111,15 @@ export default function AttendancePage() {
             <div className="h-64 p-4">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={analytics.daily_trend.slice(-18)}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
-                  <XAxis dataKey="date" tickFormatter={(v) => v.slice(5)} tick={{ fill: "#A1A1AA", fontSize: 10 }} axisLine={false} />
-                  <YAxis tick={{ fill: "#71717A", fontSize: 10 }} axisLine={false} />
-                  <Tooltip contentStyle={{ backgroundColor: "#17171C", border: "1px solid #32323D", fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                  <XAxis dataKey="date" tickFormatter={(v) => v.slice(5)} tick={{ fill: "#4B5563", fontSize: 10 }} axisLine={false} />
+                  <YAxis tick={{ fill: "#6B7280", fontSize: 10 }} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E5EB", color: "#111827", fontSize: 11, boxShadow: "0 4px 12px rgba(15,23,42,0.08)" }} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="present" stackId="a" name="Present" fill="#10B981" />
-                  <Bar dataKey="overtime" stackId="a" name="Overtime" fill="#38BDF8" />
-                  <Bar dataKey="half_day" stackId="a" name="Half-Day" fill="#F59E0B" />
-                  <Bar dataKey="absent" stackId="a" name="Absent" fill="#EF4444" />
+                  <Bar dataKey="present" stackId="a" name="Present" fill="#059669" />
+                  <Bar dataKey="overtime" stackId="a" name="Overtime" fill="#0284C7" />
+                  <Bar dataKey="half_day" stackId="a" name="Half-Day" fill="#D97706" />
+                  <Bar dataKey="absent" stackId="a" name="Absent" fill="#DC2626" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

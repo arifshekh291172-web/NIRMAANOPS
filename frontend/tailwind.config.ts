@@ -1,30 +1,29 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         bg: {
-          canvas: "#09090B",
-          surface: "#111114",
-          elevated: "#17171C",
-          hover: "#1E1E25",
+          canvas: "#F5F6F8",
+          surface: "#FFFFFF",
+          elevated: "#F8F9FB",
+          hover: "#F1F3F6",
         },
         border: {
-          subtle: "#22222A",
-          strong: "#32323D",
+          subtle: "#E2E5EB",
+          strong: "#CBD2DC",
         },
         accent: {
-          DEFAULT: "#F97316",
-          hover: "#EA580C",
-          muted: "rgba(249, 115, 22, 0.14)",
+          DEFAULT: "#EA580C",
+          hover: "#C2410C",
+          muted: "rgba(234, 88, 12, 0.09)",
         },
         text: {
-          primary: "#F4F4F5",
-          secondary: "#A1A1AA",
-          muted: "#71717A",
+          primary: "#111827",
+          secondary: "#4B5563",
+          muted: "#6B7280",
         },
       },
       fontFamily: {

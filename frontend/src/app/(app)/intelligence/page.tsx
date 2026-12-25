@@ -209,13 +209,13 @@ export default function IntelligencePage() {
             <div className="h-64 lg:col-span-6">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={forecast.weekly_portfolio_totals}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#22222A" vertical={false} />
-                  <XAxis dataKey="week" tick={{ fill: "#A1A1AA", fontSize: 11 }} axisLine={false} />
-                  <YAxis tick={{ fill: "#71717A", fontSize: 11 }} axisLine={false} />
-                  <Tooltip contentStyle={{ backgroundColor: "#17171C", border: "1px solid #32323D", fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                  <XAxis dataKey="week" tick={{ fill: "#4B5563", fontSize: 11 }} axisLine={false} />
+                  <YAxis tick={{ fill: "#6B7280", fontSize: 11 }} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E5EB", color: "#111827", fontSize: 11, boxShadow: "0 4px 12px rgba(15,23,42,0.08)" }} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="demand" name="Forecast Demand" fill="#F97316" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey="supply" name="Active Supply" fill="#10B981" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="demand" name="Forecast Demand" fill="#EA580C" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="supply" name="Active Supply" fill="#059669" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -235,8 +235,8 @@ export default function IntelligencePage() {
                     <tr key={s.skill_id}>
                       <td className="px-3 py-1.5 font-medium text-text-primary">{s.skill_name}</td>
                       <td className="px-3 py-1.5 font-mono">{s.total_supply}</td>
-                      <td className="px-3 py-1.5 font-mono text-emerald-400">{s.available_now}</td>
-                      <td className={`px-3 py-1.5 font-mono ${s.peak_gap > 0 ? "text-red-400" : "text-text-secondary"}`}>
+                      <td className="px-3 py-1.5 font-mono text-emerald-700">{s.available_now}</td>
+                      <td className={`px-3 py-1.5 font-mono ${s.peak_gap > 0 ? "text-red-600" : "text-text-secondary"}`}>
                         {s.peak_gap > 0 ? `+${s.peak_gap}` : s.peak_gap}
                       </td>
                       <td className="px-3 py-1.5"><Badge tone={s.status}>{s.status}</Badge></td>
@@ -256,7 +256,7 @@ export default function IntelligencePage() {
             <CardHeader
               title={`Cost Overrun & Anomaly Detection (${anomalies.anomaly_count})`}
               subtitle={anomalies.method}
-              action={<AlertTriangle className="h-4 w-4 text-red-400" />}
+              action={<AlertTriangle className="h-4 w-4 text-red-600" />}
             />
             <div className="divide-y divide-border-subtle max-h-80 overflow-y-auto">
               {anomalies.anomalies.length === 0 ? (
@@ -270,7 +270,7 @@ export default function IntelligencePage() {
                     </div>
                     <p className="mt-0.5 text-[11px] text-text-secondary">{a.description} ({a.project_name})</p>
                     <p className="mt-1 font-mono text-[11px]">
-                      Actual <strong className="text-red-400">{formatINR(a.actual_amount, true)}</strong> vs Median{" "}
+                      Actual <strong className="text-red-600">{formatINR(a.actual_amount, true)}</strong> vs Median{" "}
                       <span className="text-text-muted">{formatINR(a.expected_category_baseline, true)}</span> · z={a.robust_z_score}
                     </p>
                   </div>
@@ -290,15 +290,15 @@ export default function IntelligencePage() {
             <div className="p-4 space-y-3">
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded border border-border-subtle bg-bg-canvas p-2.5">
-                  <div className="font-mono text-lg text-emerald-400">{opt.available_bench_count}</div>
+                  <div className="font-mono text-lg text-emerald-700">{opt.available_bench_count}</div>
                   <div className="text-[10px] text-text-muted">Bench Workers</div>
                 </div>
                 <div className="rounded border border-border-subtle bg-bg-canvas p-2.5">
-                  <div className="font-mono text-lg text-amber-400">{opt.idle_or_down_equipment_count}</div>
+                  <div className="font-mono text-lg text-amber-600">{opt.idle_or_down_equipment_count}</div>
                   <div className="text-[10px] text-text-muted">Idle / Down Fleet</div>
                 </div>
                 <div className="rounded border border-border-subtle bg-bg-canvas p-2.5">
-                  <div className="font-mono text-lg text-red-400">{opt.material_shortage_count}</div>
+                  <div className="font-mono text-lg text-red-600">{opt.material_shortage_count}</div>
                   <div className="text-[10px] text-text-muted">Stock Shortages</div>
                 </div>
               </div>

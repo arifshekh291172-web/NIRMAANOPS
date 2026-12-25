@@ -13,7 +13,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-lg border border-border-subtle bg-bg-surface",
+        "rounded-lg border border-border-subtle bg-bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.04)]",
         className
       )}
     >
@@ -62,7 +62,7 @@ export function Badge({
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide whitespace-nowrap",
-        tone ? statusTone(tone) : "bg-zinc-500/15 text-zinc-300 border-zinc-500/25",
+        tone ? statusTone(tone) : "bg-slate-100 text-slate-700 border-slate-200",
         className
       )}
     >
@@ -81,11 +81,11 @@ export function Button({
   size?: "sm" | "md" | "lg";
 }) {
   const styles = {
-    primary: "bg-accent text-white hover:bg-accent-hover border border-accent/40",
-    secondary: "bg-bg-elevated text-text-primary hover:bg-bg-hover border border-border-subtle",
+    primary: "bg-accent text-white hover:bg-accent-hover border border-accent shadow-xs",
+    secondary: "bg-bg-surface text-text-primary hover:bg-bg-hover border border-border-strong shadow-xs",
     ghost: "text-text-secondary hover:text-text-primary hover:bg-bg-hover border border-transparent",
-    danger: "bg-red-500/15 text-red-400 hover:bg-red-500/25 border border-red-500/30",
-    success: "bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/30",
+    danger: "bg-red-50 text-red-700 hover:bg-red-100 border border-red-200",
+    success: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200",
   };
   const sizes = {
     sm: "h-7 px-2.5 text-xs",
@@ -113,7 +113,7 @@ export function Input({
     <input
       {...props}
       className={cn(
-        "h-9 w-full rounded-md border border-border-subtle bg-bg-canvas px-3 text-xs text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/40",
+        "h-9 w-full rounded-md border border-border-strong bg-white px-3 text-xs text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15",
         className
       )}
     />
@@ -129,7 +129,7 @@ export function Select({
     <select
       {...props}
       className={cn(
-        "h-9 w-full rounded-md border border-border-subtle bg-bg-canvas px-2.5 text-xs text-text-primary focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/40",
+        "h-9 w-full rounded-md border border-border-strong bg-white px-2.5 text-xs text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15",
         className
       )}
     >
@@ -155,10 +155,10 @@ export function StatCard({
 }) {
   const accentColor = {
     orange: "text-accent",
-    emerald: "text-emerald-400",
-    red: "text-red-400",
-    amber: "text-amber-400",
-    sky: "text-sky-400",
+    emerald: "text-emerald-600",
+    red: "text-red-600",
+    amber: "text-amber-600",
+    sky: "text-sky-600",
   }[accent || "orange"];
 
   const inner = (
@@ -185,7 +185,7 @@ export function StatCard({
     return (
       <Link
         href={href}
-        className="group block rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5 transition-colors hover:border-accent/45 hover:bg-bg-elevated/60"
+        className="group block rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-accent/50 hover:shadow-[0_4px_10px_rgba(15,23,42,0.06)]"
       >
         {inner}
       </Link>
@@ -193,7 +193,7 @@ export function StatCard({
   }
 
   return (
-    <div className="rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5 transition-colors hover:border-border-strong">
+    <div className="rounded-lg border border-border-subtle bg-bg-surface px-4 py-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-border-strong">
       {inner}
     </div>
   );
@@ -264,10 +264,10 @@ export function Modal({
 }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[2px]">
       <div
         className={cn(
-          "w-full rounded-lg border border-border-strong bg-bg-surface shadow-2xl",
+          "w-full rounded-lg border border-border-strong bg-white shadow-xl",
           maxWidth
         )}
       >

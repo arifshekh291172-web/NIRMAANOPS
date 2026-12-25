@@ -185,7 +185,7 @@ export default function AllocationPage() {
                   key={r.id}
                   onClick={() => setSelectedReqId(r.id)}
                   className={`block w-full px-4 py-3 text-left transition-colors hover:bg-bg-hover ${
-                    selectedReqId === r.id ? "bg-accent/10 border-l-2 border-l-accent" : ""
+                    selectedReqId === r.id ? "bg-orange-50/80 border-l-2 border-l-accent" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -263,11 +263,11 @@ export default function AllocationPage() {
                   <div className="flex gap-4 text-right font-mono text-xs">
                     <div>
                       <div className="text-[10px] text-text-muted">Project Remaining Budget</div>
-                      <div className="text-emerald-400">{formatINR(recData.project_remaining_budget, true)}</div>
+                      <div className="text-emerald-700">{formatINR(recData.project_remaining_budget, true)}</div>
                     </div>
                     <div>
                       <div className="text-[10px] text-text-muted">Selected ({selectedWorkers.length}) Est. Cost</div>
-                      <div className={selectedCost > recData.project_remaining_budget ? "text-red-400" : "text-accent"}>
+                      <div className={selectedCost > recData.project_remaining_budget ? "text-red-600" : "text-accent"}>
                         {formatINR(selectedCost, true)}
                       </div>
                     </div>
@@ -302,10 +302,10 @@ export default function AllocationPage() {
                       onClick={() => !c.blocked && toggleWorker(c.worker_id)}
                       className={`rounded-lg border p-3.5 transition-colors ${
                         c.blocked
-                          ? "cursor-not-allowed border-border-subtle bg-bg-surface/40 opacity-60"
+                          ? "cursor-not-allowed border-border-subtle bg-bg-elevated/60 opacity-60"
                           : checked
-                          ? "cursor-pointer border-accent bg-accent/8"
-                          : "cursor-pointer border-border-subtle bg-bg-surface hover:border-border-strong"
+                          ? "cursor-pointer border-accent bg-orange-50/70"
+                          : "cursor-pointer border-border-subtle bg-white hover:border-border-strong"
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -353,7 +353,7 @@ export default function AllocationPage() {
                       {c.conflicts.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
                           {c.conflicts.map((cf: any, ci: number) => (
-                            <span key={ci} className="inline-flex items-center gap-1 rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-400">
+                            <span key={ci} className="inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] text-amber-800">
                               <AlertTriangle className="h-3 w-3" /> {cf.message}
                             </span>
                           ))}
