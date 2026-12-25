@@ -70,8 +70,8 @@ export default function ProjectsPage() {
   return (
     <div>
       <PageHeader
-        title="Projects Portfolio"
-        subtitle="End-to-end lifecycle tracking: PLANNED → APPROVED → ACTIVE → ON HOLD → COMPLETED."
+        title="Projects"
+        subtitle="Track progress, budgets, sites, and schedules across all contracts."
         actions={
           <>
             <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-36 h-8">
@@ -106,9 +106,9 @@ export default function ProjectsPage() {
               </div>
               <Link
                 href={`/projects/${p.id}`}
-                className="flex shrink-0 items-center gap-1 rounded border border-border-strong bg-slate-200/80 px-2.5 py-1 text-[11px] font-medium text-text-primary hover:border-accent hover:text-accent"
+                className="flex shrink-0 items-center gap-1 rounded border border-border-strong bg-white px-2.5 py-1 text-[11px] font-medium text-text-primary hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
               >
-                Dashboard <ArrowRight className="h-3 w-3" />
+                Open <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
 

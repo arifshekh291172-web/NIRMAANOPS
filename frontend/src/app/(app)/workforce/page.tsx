@@ -109,14 +109,21 @@ export default function WorkforcePage() {
   return (
     <div>
       <PageHeader
-        title="Workforce Intelligence"
-        subtitle={`Directory of ${workers.length} matching workers (${availCount} immediately available · ${assignedCount} assigned). Conflict-checked allocations.`}
+        title="Workforce"
+        subtitle={`${workers.length} workers · ${availCount} free · ${assignedCount} on site`}
         actions={
-          hasPermission("workforce:write") && (
-            <Button size="sm" onClick={() => setOpenAdd(true)}>
-              <Plus className="h-3.5 w-3.5" /> Register Worker
-            </Button>
-          )
+          <>
+            {siteFilter && (
+              <Button size="sm" variant="secondary" onClick={() => setSiteFilter("")}>
+                Clear Site Filter ✕
+              </Button>
+            )}
+            {hasPermission("workforce:write") && (
+              <Button size="sm" onClick={() => setOpenAdd(true)}>
+                <Plus className="h-3.5 w-3.5" /> Add Worker
+              </Button>
+            )}
+          </>
         }
       />
 

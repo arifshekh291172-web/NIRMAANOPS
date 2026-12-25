@@ -86,8 +86,8 @@ export default function AttendancePage() {
   return (
     <div>
       <PageHeader
-        title="Attendance & Shift Management"
-        subtitle="Unique worker/date/shift enforcement prevents duplicate entries. Manual supervisor verification (no false biometric claims)."
+        title="Attendance"
+        subtitle="Daily shift register and overtime tracking. One entry per worker, date, and shift."
         actions={
           hasPermission("attendance:write") && (
             <Button size="sm" onClick={() => setOpenMark(true)}>

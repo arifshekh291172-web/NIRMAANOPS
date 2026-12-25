@@ -72,8 +72,8 @@ export default function FinancePage() {
   return (
     <div>
       <PageHeader
-        title="Financial Intelligence"
-        subtitle="Decimal-exact monetary ledger. Actual approved/paid expenses are strictly separated from estimated commitments."
+        title="Finance"
+        subtitle="Project budgets, approved spend, pending vouchers, estimates, payments, and funding."
         actions={
           hasPermission("finance:write") && (
             <Button size="sm" onClick={() => setOpenExp(true)}>

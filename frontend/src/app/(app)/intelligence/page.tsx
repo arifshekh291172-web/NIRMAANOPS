@@ -254,8 +254,8 @@ export default function IntelligencePage() {
         {anomalies && (
           <Card>
             <CardHeader
-              title={`Cost Overrun & Anomaly Detection (${anomalies.anomaly_count})`}
-              subtitle={anomalies.method}
+              title={`Spending Outliers (${anomalies.anomaly_count})`}
+              subtitle="Expenses well above normal category range"
               action={<AlertTriangle className="h-4 w-4 text-red-600" />}
             />
             <div className="divide-y divide-border-subtle max-h-80 overflow-y-auto">
@@ -283,8 +283,8 @@ export default function IntelligencePage() {
         {opt && (
           <Card>
             <CardHeader
-              title="Resource Optimization Radar"
-              subtitle="Site imbalance, idle machinery, and bench capacity"
+              title="Crew & Fleet Balance"
+              subtitle="Understaffed sites, idle machines, and low stock"
               action={<Sparkles className="h-4 w-4 text-accent" />}
             />
             <div className="p-4 space-y-3">

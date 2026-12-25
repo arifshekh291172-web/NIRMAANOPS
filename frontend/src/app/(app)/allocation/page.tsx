@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, Cpu, Info, Plus, Sliders } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info, Plus, Sliders } from "lucide-react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -162,13 +162,12 @@ export default function AllocationPage() {
   return (
     <div>
       <PageHeader
-        title="Smart Workforce Allocation Engine"
-        subtitle="Explainable multi-factor candidate scoring with live conflict detection, budget checks, and sender-site impact."
-        badge={<Badge tone="ACTIVE"><Cpu className="h-3 w-3" /> Decision Support</Badge>}
+        title="Crew Allocation"
+        subtitle="Match open site requests with available or reassignable workers, with shift conflict and budget checks."
         actions={
           hasPermission("allocation:write") && (
             <Button size="sm" onClick={() => setOpenCreate(true)}>
-              <Plus className="h-3.5 w-3.5" /> New Requirement
+              <Plus className="h-3.5 w-3.5" /> New Request
             </Button>
           )
         }
@@ -240,7 +239,7 @@ export default function AllocationPage() {
                 onClick={() => runEngine(selectedReqId)}
                 disabled={!selectedReqId || loadingRec}
               >
-                {loadingRec ? "Scoring candidates…" : "Re-run Smart Allocation Engine"}
+                {loadingRec ? "Scoring…" : "Recalculate"}
               </Button>
             </div>
           </Card>

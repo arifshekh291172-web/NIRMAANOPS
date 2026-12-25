@@ -14,7 +14,7 @@ const REPORT_TYPES = [
   { id: "attendance", label: "30-Day Site Attendance" },
   { id: "inventory", label: "Material Inventory & Shortages" },
   { id: "equipment", label: "Equipment Fleet Status" },
-  { id: "finance", label: "Budget vs Actual & Profitability", perm: "finance:read" },
+  { id: "finance", label: "Budget vs Actual", perm: "finance:read" },
 ];
 
 export default function ReportsPage() {
@@ -45,8 +45,8 @@ export default function ReportsPage() {
   return (
     <div>
       <PageHeader
-        title="Advanced Analytics & Reporting Center"
-        subtitle="Live database exports in CSV and formatted PDF, plus printable operational statements."
+        title="Reports"
+        subtitle="Download CSV or PDF reports, or print directly from this view."
         actions={
           <div className="flex gap-2 no-print">
             <Button size="sm" variant="secondary" onClick={() => doExport("csv")}>

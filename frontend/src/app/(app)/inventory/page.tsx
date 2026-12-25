@@ -97,16 +97,16 @@ export default function InventoryPage() {
   return (
     <div>
       <PageHeader
-        title="Material Inventory & Procurement"
-        subtitle="Site-wise stock ledger with strict non-negative inventory enforcement, low-stock alerts, and PO approvals."
+        title="Inventory & Purchase Orders"
+        subtitle="Site stock levels, reorder alerts, movement history, and purchase orders."
         actions={
           <>
             <Button size="sm" variant={lowOnly ? "danger" : "secondary"} onClick={() => setLowOnly((v) => !v)}>
-              {lowOnly ? "Showing Low Stock Only" : "Filter Low Stock"}
+              {lowOnly ? "Low Stock Only" : "Low Stock"}
             </Button>
             {hasPermission("inventory:write") && (
               <Button size="sm" onClick={() => setOpenPO(true)}>
-                <Plus className="h-3.5 w-3.5" /> Raise Purchase Order
+                <Plus className="h-3.5 w-3.5" /> New PO
               </Button>
             )}
           </>

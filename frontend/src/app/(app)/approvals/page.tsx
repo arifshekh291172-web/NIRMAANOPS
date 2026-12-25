@@ -31,8 +31,8 @@ export default function ApprovalsPage() {
         body: JSON.stringify({ status, decision_notes: notesById[id] || `Marked ${status} from Approvals Center` }),
       });
       toast.success(
-        `Decision recorded: ${res.status}` +
-          (res.execution ? ` · Executed atomically` : "")
+        `Updated to ${res.status}` +
+          (res.execution ? ` · linked records updated` : "")
       );
       load();
     } catch (err: any) {
@@ -43,8 +43,8 @@ export default function ApprovalsPage() {
   return (
     <div>
       <PageHeader
-        title="Approval & Decision Workflow"
-        subtitle="Centralized governance queue: REQUESTED → UNDER REVIEW → APPROVED / REJECTED. Approving executes linked domain mutations atomically."
+        title="Approvals"
+        subtitle="Review pending transfers, purchase orders, and expenses. Approving updates the linked records right away."
         actions={
           <div className="flex gap-1.5">
             {["", "REQUESTED", "UNDER_REVIEW", "APPROVED", "REJECTED"].map((st) => (
@@ -62,6 +62,11 @@ export default function ApprovalsPage() {
       />
 
       <div className="space-y-3">
+        {items.length === 0 && (
+          <Card className="p-8 text-center text-xs text-text-muted">
+            No requests matching this filter.
+          </Card>
+        )}
         {items.map((a) => (
           <Card key={a.id} className="p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
