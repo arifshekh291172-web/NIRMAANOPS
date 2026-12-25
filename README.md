@@ -2,7 +2,9 @@
 
 Construction operations management platform built for contractors juggling multiple projects, active sites, skilled crews, material inventories, equipment, and budgets in one place.
 
-**Repository:** [github.com/arifshekh291172-web/NIRMAANOPS](https://github.com/arifshekh291172-web/NIRMAANOPS) · **Issues:** [Report a bug](https://github.com/arifshekh291172-web/NIRMAANOPS/issues) · **Deploy:** [Launch on Render](https://render.com/deploy?repo=https://github.com/arifshekh291172-web/NIRMAANOPS)
+**Repository:** [github.com/arifshekh291172-web/NIRMAANOPS](https://github.com/arifshekh291172-web/NIRMAANOPS) · **Issues:** [Report a bug](https://github.com/arifshekh291172-web/NIRMAANOPS/issues)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/arifshekh291172-web/NIRMAANOPS)
 
 ---
 
@@ -50,11 +52,11 @@ alembic upgrade head
 python -m app.seed.demo_data --if-empty
 uvicorn app.main:app --reload --port 8000
 ```
-- Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
-- Health check: http://127.0.0.1:8000/api/v1/health
+- Swagger UI (local): `http://127.0.0.1:8000/docs`
+- ReDoc (local): `http://127.0.0.1:8000/redoc`
+- Health check (local): `http://127.0.0.1:8000/api/v1/health`
 
-**Frontend (`http://127.0.0.1:3000`)**
+**Frontend (local: `http://127.0.0.1:3000`)**
 ```powershell
 cd frontend
 npm install
