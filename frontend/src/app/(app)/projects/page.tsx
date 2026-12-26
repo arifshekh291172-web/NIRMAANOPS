@@ -106,7 +106,7 @@ export default function ProjectsPage() {
               </div>
               <Link
                 href={`/projects/${p.id}`}
-                className="flex shrink-0 items-center gap-1 rounded border border-border-strong bg-white px-2.5 py-1 text-[11px] font-medium text-text-primary hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
+                className="flex shrink-0 items-center gap-1 rounded border border-border-strong bg-bg-surface px-2.5 py-1 text-[11px] font-medium text-text-primary hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/15 dark:hover:text-orange-300"
               >
                 Open <ArrowRight className="h-3 w-3" />
               </Link>
@@ -117,7 +117,7 @@ export default function ProjectsPage() {
                 <span className="text-text-secondary">Weighted Completion</span>
                 <span className="font-mono font-medium text-text-primary">{p.completion_pct}%</span>
               </div>
-              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-700/60">
                 <div className="h-full rounded-full bg-emerald-500" style={{ width: `${p.completion_pct}%` }} />
               </div>
             </div>

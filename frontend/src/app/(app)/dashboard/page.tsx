@@ -250,7 +250,7 @@ export default function DashboardPage() {
             <div className="mt-2 flex flex-wrap gap-1.5">
               <Link
                 href="/allocation"
-                className="rounded border border-orange-200 bg-orange-50 px-2 py-1 text-[11px] font-medium text-orange-700 hover:bg-orange-100"
+                className="rounded border border-orange-200 bg-orange-50 px-2 py-1 text-[11px] font-medium text-orange-700 hover:bg-orange-100 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300 dark:hover:bg-orange-500/25"
               >
                 Allocate Crew
               </Link>

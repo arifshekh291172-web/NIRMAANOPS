@@ -62,7 +62,7 @@ export function Badge({
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide whitespace-nowrap",
-        tone ? statusTone(tone) : "bg-slate-100 text-slate-700 border-slate-200",
+        tone ? statusTone(tone) : "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-700/40 dark:text-slate-200 dark:border-slate-600/50",
         className
       )}
     >
@@ -84,8 +84,8 @@ export function Button({
     primary: "bg-accent text-white hover:bg-accent-hover border border-accent shadow-xs",
     secondary: "bg-bg-surface text-text-primary hover:bg-bg-hover border border-border-strong shadow-xs",
     ghost: "text-text-secondary hover:text-text-primary hover:bg-bg-hover border border-transparent",
-    danger: "bg-red-50 text-red-700 hover:bg-red-100 border border-red-200",
-    success: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200",
+    danger: "bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:hover:bg-red-500/25 dark:border-red-500/30",
+    success: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:hover:bg-emerald-500/25 dark:border-emerald-500/30",
   };
   const sizes = {
     sm: "h-7 px-2.5 text-xs",
@@ -113,7 +113,7 @@ export function Input({
     <input
       {...props}
       className={cn(
-        "h-9 w-full rounded-md border border-border-strong bg-white px-3 text-xs text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15",
+        "h-9 w-full rounded-md border border-border-strong bg-bg-surface px-3 text-xs text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15",
         className
       )}
     />
@@ -129,7 +129,7 @@ export function Select({
     <select
       {...props}
       className={cn(
-        "h-9 w-full rounded-md border border-border-strong bg-white px-2.5 text-xs text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15",
+        "h-9 w-full rounded-md border border-border-strong bg-bg-surface px-2.5 text-xs text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15",
         className
       )}
     >
@@ -264,10 +264,10 @@ export function Modal({
 }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[2px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]">
       <div
         className={cn(
-          "w-full rounded-lg border border-border-strong bg-white shadow-xl",
+          "w-full rounded-lg border border-border-strong bg-bg-surface shadow-xl",
           maxWidth
         )}
       >

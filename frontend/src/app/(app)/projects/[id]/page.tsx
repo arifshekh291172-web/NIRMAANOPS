@@ -133,7 +133,7 @@ export default function ProjectDetailPage() {
                           <span className="font-mono text-[10px] text-accent">{t.code}</span>
                           <span className="truncate text-xs font-medium text-text-primary">{t.title}</span>
                           {t.is_critical_path && (
-                            <span className="rounded bg-red-50 px-1 text-[9px] font-mono text-red-700 border border-red-200">CP</span>
+                            <span className="rounded bg-red-50 px-1 text-[9px] font-mono text-red-700 border border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30">CP</span>
                           )}
                         </div>
                         <div className="mt-0.5 text-[10px] text-text-muted">
@@ -142,7 +142,7 @@ export default function ProjectDetailPage() {
                       </div>
 
                       <div className="col-span-12 md:col-span-5">
-                        <div className="relative h-5 rounded bg-slate-200/80">
+                        <div className="relative h-5 rounded bg-slate-200/80 dark:bg-slate-700/60">
                           <div className="absolute inset-y-0 w-px bg-accent/70 z-10" style={{ left: `${todayPct}%` }} />
                           <div
                             className={`absolute top-1 h-3 rounded-xs ${barColor}`}

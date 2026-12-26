@@ -5,39 +5,96 @@
 @layer base {
   :root {
     color-scheme: light;
+    --bg-canvas: 245 246 248;
+    --bg-surface: 255 255 255;
+    --bg-elevated: 248 249 251;
+    --bg-hover: 241 243 246;
+    --border-subtle: 226 229 235;
+    --border-strong: 203 210 220;
+    --text-primary: 17 24 39;
+    --text-secondary: 75 85 99;
+    --text-muted: 107 114 128;
+    --accent: 234 88 12;
+    --accent-hover: 194 65 12;
+    --accent-muted: rgba(234, 88, 12, 0.09);
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --bg-canvas: 11 13 18;
+    --bg-surface: 18 21 28;
+    --bg-elevated: 24 28 36;
+    --bg-hover: 31 36 46;
+    --border-subtle: 38 43 56;
+    --border-strong: 56 63 80;
+    --text-primary: 243 244 246;
+    --text-secondary: 161 169 183;
+    --text-muted: 122 132 149;
+    --accent: 249 115 22;
+    --accent-hover: 234 88 12;
+    --accent-muted: rgba(249, 115, 22, 0.14);
   }
 
   html,
   body {
-    background-color: #f5f6f8;
-    color: #111827;
+    background-color: rgb(var(--bg-canvas));
+    color: rgb(var(--text-primary));
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
+    transition: background-color 140ms ease, color 140ms ease;
   }
 
   * {
-    border-color: #e2e5eb;
+    border-color: rgb(var(--border-subtle));
   }
+}
+
+/* Recharts dark-mode legibility sync */
+html.dark .recharts-cartesian-grid line {
+  stroke: #262b38 !important;
+}
+html.dark .recharts-cartesian-axis-tick text {
+  fill: #9ca3af !important;
+}
+html.dark .recharts-default-tooltip {
+  background-color: #181c24 !important;
+  border-color: #383f50 !important;
+  color: #f3f4f6 !important;
+}
+html.dark .recharts-tooltip-item,
+html.dark .recharts-tooltip-label {
+  color: #f3f4f6 !important;
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-600 {
+  color: #34d399;
+}
+html.dark .text-red-700,
+html.dark .text-red-600 {
+  color: #f87171;
+}
+html.dark .text-amber-700,
+html.dark .text-amber-600 {
+  color: #fbbf24;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Clean light scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f5f6f8;
+  background: rgb(var(--bg-canvas));
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd2dc;
+  background: rgb(var(--border-strong));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: rgb(var(--text-muted));
 }
 
 @media print {

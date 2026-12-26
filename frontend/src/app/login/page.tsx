@@ -9,6 +9,7 @@ import { ArrowRight, ExternalLink, HardHat, Shield, Users } from "lucide-react";
 import { toast } from "sonner";
 import { API_BASE, apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { ThemeToggle } from "@/lib/theme";
 import { Button, Input } from "@/components/ui/primitives";
 
 const loginSchema = z.object({
@@ -59,11 +60,11 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen grid-cols-1 bg-bg-canvas lg:grid-cols-12">
-      {/* Left Brand Panel — crisp architectural light surface */}
-      <div className="relative hidden flex-col justify-between border-r border-border-subtle bg-white p-10 lg:col-span-6 lg:flex">
+      {/* Left Brand Panel — crisp surface adapts to Light/Dark */}
+      <div className="relative hidden flex-col justify-between border-r border-border-subtle bg-bg-surface p-10 lg:col-span-6 lg:flex">
         <div>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-accent">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-accent dark:border-orange-500/30 dark:bg-orange-500/15">
               <HardHat className="h-5 w-5" />
             </div>
             <div>
@@ -138,8 +139,11 @@ export default function LoginPage() {
       </div>
 
       {/* Right Sign-in Panel */}
-      <div className="flex flex-col items-center justify-center px-6 py-12 lg:col-span-6">
-        <div className="w-full max-w-md rounded-xl border border-border-subtle bg-white p-8 shadow-[0_2px_12px_rgba(15,23,42,0.05)]">
+      <div className="relative flex flex-col items-center justify-center px-6 py-12 lg:col-span-6">
+        <div className="absolute right-5 top-5">
+          <ThemeToggle />
+        </div>
+        <div className="w-full max-w-md rounded-xl border border-border-subtle bg-bg-surface p-8 shadow-[0_2px_12px_rgba(15,23,42,0.06)]">
           <div className="mb-8">
             <h2 className="text-xl font-semibold tracking-tight text-text-primary">
               Sign in
@@ -187,7 +191,7 @@ export default function LoginPage() {
                     key={acct.email}
                     type="button"
                     onClick={() => setValue("email", acct.email, { shouldValidate: true })}
-                    className="rounded-md border border-border-subtle bg-bg-elevated px-2.5 py-2 text-left transition-colors hover:border-orange-300 hover:bg-orange-50/50"
+                    className="rounded-md border border-border-subtle bg-bg-elevated px-2.5 py-2 text-left transition-colors hover:border-orange-300 hover:bg-orange-50/50 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/10"
                   >
                     <div className="text-[11px] font-medium text-text-primary">
                       {acct.role_display}

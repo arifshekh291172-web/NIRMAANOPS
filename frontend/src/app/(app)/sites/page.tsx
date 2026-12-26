@@ -73,7 +73,7 @@ export default function SitesPage() {
                     <span className="text-text-secondary">Staffing Coverage</span>
                     <span className="font-mono text-text-primary">{s.assigned_workers}/{s.target_workforce} ({pct}%)</span>
                   </div>
-                  <div className="mt-1 h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+                  <div className="mt-1 h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-700/60 overflow-hidden">
                     <div className={`h-full rounded-full ${pct < 75 ? "bg-red-500" : "bg-emerald-500"}`} style={{ width: `${pct}%` }} />
                   </div>
                 </div>

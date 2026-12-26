@@ -1,29 +1,30 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         bg: {
-          canvas: "#F5F6F8",
-          surface: "#FFFFFF",
-          elevated: "#F8F9FB",
-          hover: "#F1F3F6",
+          canvas: "rgb(var(--bg-canvas) / <alpha-value>)",
+          surface: "rgb(var(--bg-surface) / <alpha-value>)",
+          elevated: "rgb(var(--bg-elevated) / <alpha-value>)",
+          hover: "rgb(var(--bg-hover) / <alpha-value>)",
         },
         border: {
-          subtle: "#E2E5EB",
-          strong: "#CBD2DC",
+          subtle: "rgb(var(--border-subtle) / <alpha-value>)",
+          strong: "rgb(var(--border-strong) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "#EA580C",
-          hover: "#C2410C",
-          muted: "rgba(234, 88, 12, 0.09)",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          hover: "rgb(var(--accent-hover) / <alpha-value>)",
+          muted: "var(--accent-muted)",
         },
         text: {
-          primary: "#111827",
-          secondary: "#4B5563",
-          muted: "#6B7280",
+          primary: "rgb(var(--text-primary) / <alpha-value>)",
+          secondary: "rgb(var(--text-secondary) / <alpha-value>)",
+          muted: "rgb(var(--text-muted) / <alpha-value>)",
         },
       },
       fontFamily: {

@@ -68,7 +68,7 @@ export default function ControlTowerPage() {
         actions={
           <Link
             href="/simulations"
-            className="rounded-md border border-accent/40 bg-orange-50 px-3 py-1.5 text-xs font-medium text-orange-700 hover:bg-orange-100 border border-orange-200"
+            className="rounded-md border border-accent/40 bg-orange-50 px-3 py-1.5 text-xs font-medium text-orange-700 hover:bg-orange-100 border border-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:hover:bg-orange-500/25 dark:border-orange-500/30"
           >
             Simulate Scenario →
           </Link>
@@ -110,7 +110,7 @@ export default function ControlTowerPage() {
                         </span>
                         <span className={`font-mono ${pct < 75 ? "text-red-600" : "text-emerald-700"}`}>{pct}%</span>
                       </div>
-                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-700/60">
                         <div className={`h-full rounded-full ${pct < 75 ? "bg-red-500" : pct < 95 ? "bg-amber-400" : "bg-emerald-500"}`} style={{ width: `${pct}%` }} />
                       </div>
                       <div className="mt-2 flex items-center justify-between text-[10px] text-text-muted">

@@ -250,7 +250,7 @@ export default function WorkforcePage() {
                     ) : hasPermission("workforce:write") ? (
                       <button
                         onClick={() => verifySkill(selected.worker.id, sk.skill_id)}
-                        className="inline-flex items-center gap-1 rounded bg-orange-50 px-1.5 py-0.5 text-[10px] text-orange-700 border border-orange-200 hover:bg-orange-100"
+                        className="inline-flex items-center gap-1 rounded bg-orange-50 px-1.5 py-0.5 text-[10px] text-orange-700 border border-orange-200 hover:bg-orange-100 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/30"
                       >
                         <UserCheck className="h-3 w-3" /> Verify
                       </button>

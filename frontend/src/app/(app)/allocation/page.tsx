@@ -184,7 +184,7 @@ export default function AllocationPage() {
                   key={r.id}
                   onClick={() => setSelectedReqId(r.id)}
                   className={`block w-full px-4 py-3 text-left transition-colors hover:bg-bg-hover ${
-                    selectedReqId === r.id ? "bg-orange-50/80 border-l-2 border-l-accent" : ""
+                    selectedReqId === r.id ? "bg-orange-50/80 dark:bg-orange-500/15 border-l-2 border-l-accent" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -301,10 +301,10 @@ export default function AllocationPage() {
                       onClick={() => !c.blocked && toggleWorker(c.worker_id)}
                       className={`rounded-lg border p-3.5 transition-colors ${
                         c.blocked
-                          ? "cursor-not-allowed border-border-subtle bg-slate-200/80/60 opacity-60"
+                          ? "cursor-not-allowed border-border-subtle bg-slate-200/80 dark:bg-slate-700/60/60 opacity-60"
                           : checked
-                          ? "cursor-pointer border-accent bg-orange-50/70"
-                          : "cursor-pointer border-border-subtle bg-white hover:border-border-strong"
+                          ? "cursor-pointer border-accent bg-orange-50/70 dark:bg-orange-500/15"
+                          : "cursor-pointer border-border-subtle bg-white hover:border-border-strong dark:bg-bg-surface"
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -342,7 +342,7 @@ export default function AllocationPage() {
                               <span className="capitalize truncate">{k.replace("_", " ")}</span>
                               <span className="font-mono text-text-primary">{v}%</span>
                             </div>
-                            <div className="mt-0.5 h-1 rounded-full bg-slate-200/80 overflow-hidden">
+                            <div className="mt-0.5 h-1 rounded-full bg-slate-200/80 dark:bg-slate-700/60 overflow-hidden">
                               <div className="h-full bg-emerald-500/80" style={{ width: `${v}%` }} />
                             </div>
                           </div>
@@ -352,7 +352,7 @@ export default function AllocationPage() {
                       {c.conflicts.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
                           {c.conflicts.map((cf: any, ci: number) => (
-                            <span key={ci} className="inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] text-amber-800">
+                            <span key={ci} className="inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
                               <AlertTriangle className="h-3 w-3" /> {cf.message}
                             </span>
                           ))}

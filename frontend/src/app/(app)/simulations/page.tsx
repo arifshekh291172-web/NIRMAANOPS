@@ -287,7 +287,7 @@ export default function SimulationsPage() {
                     ))}
                   </dl>
                 </div>
-                <div className="rounded border border-orange-200 bg-orange-50/70 p-3">
+                <div className="rounded border border-orange-200 bg-orange-50/70 dark:border-orange-500/30 dark:bg-orange-500/10 p-3">
                   <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-accent">Proposed Scenario</div>
                   <dl className="space-y-1 text-[11px]">
                     {Object.entries(latestSim.proposed || {}).map(([k, v]: [string, any]) => (

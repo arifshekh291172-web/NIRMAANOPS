@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { AuthProvider } from "@/lib/auth";
 import { FilterProvider } from "@/lib/filters";
+import { ThemeProvider } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -16,25 +17,26 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${mono.variable} font-sans bg-bg-canvas text-text-primary`}>
-        <AuthProvider>
-          <FilterProvider>
-            {children}
-            <Toaster
-              theme="light"
-              position="bottom-right"
-              toastOptions={{
-                style: {
-                  background: "#FFFFFF",
-                  border: "1px solid #E2E5EB",
-                  color: "#111827",
-                  boxShadow: "0 4px 14px rgba(15, 23, 42, 0.08)",
-                },
-              }}
-            />
-          </FilterProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <FilterProvider>
+              {children}
+              <Toaster
+                position="bottom-right"
+                toastOptions={{
+                  style: {
+                    background: "rgb(var(--bg-surface))",
+                    border: "1px solid rgb(var(--border-subtle))",
+                    color: "rgb(var(--text-primary))",
+                    boxShadow: "0 4px 14px rgba(15, 23, 42, 0.14)",
+                  },
+                }}
+              />
+            </FilterProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

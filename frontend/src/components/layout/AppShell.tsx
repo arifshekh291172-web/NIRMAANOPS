@@ -82,7 +82,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const sidebarContent = (
     <div className="flex h-full flex-col bg-bg-surface">
       <div className="flex h-14 items-center gap-2.5 border-b border-border-subtle px-4">
-        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-orange-50 border border-orange-200 text-accent">
+        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-orange-50 border border-orange-200 text-accent dark:bg-orange-500/15 dark:border-orange-500/30">
           <HardHat className="h-4 w-4" />
         </div>
         <div className="min-w-0 flex-1">
@@ -117,7 +117,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       className={cn(
                         "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
                         active
-                          ? "bg-orange-50 text-orange-700 border border-orange-200/80"
+                          ? "bg-orange-50 text-orange-700 border border-orange-200/80 dark:bg-orange-500/15 dark:text-orange-400 dark:border-orange-500/30"
                           : "text-text-secondary hover:bg-bg-hover hover:text-text-primary border border-transparent"
                       )}
                     >
