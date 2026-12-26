@@ -87,6 +87,9 @@ def _d(days_offset: int) -> date:
 def seed_database(db: Session, reset: bool = False) -> dict:
     """Seeds an internally consistent 100-worker enterprise construction dataset."""
     if reset:
+        # Release any open ORM transaction before dropping tables (critical on PostgreSQL & SQLite)
+        db.rollback()
+        db.expunge_all()
         Base.metadata.drop_all(bind=engine)
         Base.metadata.create_all(bind=engine)
 
@@ -873,9 +876,13 @@ if __name__ == "__main__":
     try:
         if if_empty:
             has_org = db.execute(select(Organization)).scalars().first()
-            if has_org:
+            has_proj = db.execute(select(Project)).scalars().first()
+            if has_org and has_proj:
                 print("Database already populated; skipping seed.")
                 sys.exit(0)
+            if has_org and not has_proj:
+                print("Partial/empty organization detected; resetting and re-seeding full demo dataset...")
+                reset_flag = True
         res = seed_database(db, reset=reset_flag)
         print(f"NIRMAANOPS seed complete: {res}")
     finally:

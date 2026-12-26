@@ -23,6 +23,7 @@ from app.core.logging import configure_logging
 from app.core.middleware import SecurityAndLoggingMiddleware, SensitiveEndpointRateLimiter
 from app.core.ws_manager import control_tower_hub
 from app.models.auth import Organization
+from app.models.projects import Project
 from app.seed.demo_data import seed_database
 
 settings = get_settings()
@@ -37,9 +38,13 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         has_org = db.execute(select(Organization)).scalars().first()
+        has_proj = db.execute(select(Project)).scalars().first()
         if not has_org:
             logger.info("Empty database detected; seeding realistic NIRMAANOPS demo dataset...")
             seed_database(db, reset=False)
+        elif not has_proj:
+            logger.warning("Organization found without projects; repairing demo dataset...")
+            seed_database(db, reset=True)
     finally:
         db.close()
     yield
